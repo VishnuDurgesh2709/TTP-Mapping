@@ -1,0 +1,866 @@
+{
+    "sample_name": "MagicRatLogs",
+    "chain_id": "dynamic_graph_chain_01",
+    "chain_summary": "4-phase attack chain detected across 4 tactics. Chain confidence: 0.32. Threat Score: 59.4/100. Verdict: Likely Malware / RAT. Confirmed TTPs: none.",
+    "kill_chain": [
+        {
+            "phase_id": "phase_4",
+            "tactic": "Execution",
+            "tactics": [
+                "Execution"
+            ],
+            "ttps": [
+                "T1059.001",
+                "T1559.001",
+                "T1053"
+            ],
+            "max_confidence": 0.264,
+            "phase": 4,
+            "phase_confidence": 0.264,
+            "indicators": [
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\schtasks.exe",
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                "CreateNamedPipe",
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "sequence_bonus": 0.0,
+            "techniques": [
+                {
+                    "ttp": "T1059.001",
+                    "technique_name": "PowerShell",
+                    "confidence": 0.264,
+                    "tier": "weak",
+                    "indicators": [
+                        "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                        "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                        "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+                    ],
+                    "rules_fired": [
+                        "tree:powershell_execution",
+                        "tree:wscript_spawns_powershell"
+                    ],
+                    "severity": "high"
+                },
+                {
+                    "ttp": "T1559.001",
+                    "technique_name": "Component Object Model",
+                    "confidence": 0.195,
+                    "tier": "weak",
+                    "indicators": [
+                        "CreateNamedPipe"
+                    ],
+                    "rules_fired": [
+                        "sigma:named_pipe"
+                    ],
+                    "severity": "medium"
+                },
+                {
+                    "ttp": "T1053",
+                    "technique_name": "Scheduled Task/Job",
+                    "confidence": 0.02,
+                    "tier": "weak",
+                    "indicators": [
+                        "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\schtasks.exe"
+                    ],
+                    "rules_fired": [
+                        "tree:schtasks_execution"
+                    ],
+                    "severity": "medium"
+                }
+            ]
+        },
+        {
+            "phase_id": "phase_5",
+            "tactic": "Persistence",
+            "tactics": [
+                "Persistence"
+            ],
+            "ttps": [
+                "T1574.002"
+            ],
+            "max_confidence": 0.323,
+            "phase": 5,
+            "phase_confidence": 0.323,
+            "indicators": [
+                "LdrLoadDll"
+            ],
+            "sequence_bonus": 0.05,
+            "techniques": [
+                {
+                    "ttp": "T1574.002",
+                    "technique_name": "DLL Side-Loading",
+                    "confidence": 0.273,
+                    "tier": "weak",
+                    "indicators": [
+                        "LdrLoadDll"
+                    ],
+                    "rules_fired": [
+                        "CAR-2020-11-003"
+                    ],
+                    "severity": "medium"
+                }
+            ]
+        },
+        {
+            "phase_id": "phase_7",
+            "tactic": "Defense Evasion",
+            "tactics": [
+                "Defense Evasion"
+            ],
+            "ttps": [
+                "T1564.004"
+            ],
+            "max_confidence": 0.355,
+            "phase": 7,
+            "phase_confidence": 0.355,
+            "indicators": [
+                "NtCreateFile"
+            ],
+            "sequence_bonus": 0.05,
+            "techniques": [
+                {
+                    "ttp": "T1564.004",
+                    "technique_name": "NTFS File Attributes",
+                    "confidence": 0.305,
+                    "tier": "weak",
+                    "indicators": [
+                        "NtCreateFile"
+                    ],
+                    "rules_fired": [
+                        "CAR-2020-08-001"
+                    ],
+                    "severity": "high"
+                }
+            ]
+        },
+        {
+            "phase_id": "phase_12",
+            "tactic": "Command and Control",
+            "tactics": [
+                "Command and Control"
+            ],
+            "ttps": [
+                "T1071.004",
+                "T1105"
+            ],
+            "max_confidence": 0.355,
+            "phase": 12,
+            "phase_confidence": 0.355,
+            "indicators": [
+                "DnsQuery",
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe->c:\\windows\\system32\\certutil.exe"
+            ],
+            "sequence_bonus": 0.05,
+            "techniques": [
+                {
+                    "ttp": "T1071.004",
+                    "technique_name": "DNS",
+                    "confidence": 0.305,
+                    "tier": "weak",
+                    "indicators": [
+                        "DnsQuery"
+                    ],
+                    "rules_fired": [
+                        "CAR-2019-11-001"
+                    ],
+                    "severity": "high"
+                },
+                {
+                    "ttp": "T1105",
+                    "technique_name": "Ingress Tool Transfer",
+                    "confidence": 0.048,
+                    "tier": "weak",
+                    "indicators": [
+                        "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe->c:\\windows\\system32\\certutil.exe"
+                    ],
+                    "rules_fired": [
+                        "tree:certutil_execution"
+                    ],
+                    "severity": "high"
+                }
+            ]
+        }
+    ],
+    "transitions": [
+        {
+            "from_tactic": "Execution",
+            "to_tactic": "Persistence",
+            "from_phase": "phase_4",
+            "to_phase": "phase_5",
+            "transition_reason": "Kill-chain progression: Execution stage (phase 4) enabled Persistence (phase 5). Techniques T1059.001, T1559.001, T1053 created conditions for T1574.002."
+        },
+        {
+            "from_tactic": "Persistence",
+            "to_tactic": "Defense Evasion",
+            "from_phase": "phase_5",
+            "to_phase": "phase_7",
+            "transition_reason": "Kill-chain progression: Persistence stage (phase 5) enabled Defense Evasion (phase 7). Techniques T1574.002 created conditions for T1564.004."
+        },
+        {
+            "from_tactic": "Defense Evasion",
+            "to_tactic": "Command and Control",
+            "from_phase": "phase_7",
+            "to_phase": "phase_12",
+            "transition_reason": "Kill-chain progression: Defense Evasion stage (phase 7) enabled Command and Control (phase 12). Techniques T1564.004 created conditions for T1071.004, T1105."
+        }
+    ],
+    "chain_confidence": 0.324,
+    "threat_score": 59.4,
+    "ioc_pivots": [],
+    "rich_iocs": [
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\schtasks.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe->c:\\windows\\system32\\certutil.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "DnsQuery"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "NtCreateFile"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "CreateNamedPipe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "LdrLoadDll"
+        }
+    ],
+    "timeline": [
+        {
+            "timestamp": "2026-05-27 10:44:25.056",
+            "behavior": "DnsQuery",
+            "image": "C:\\Program Files\\Velociraptor\\Velociraptor.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.061",
+            "behavior": "NtCreateFile",
+            "image": "System",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.138",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.138",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Program Files\\Velociraptor\\Velociraptor.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.157",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\system32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.162",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.169",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\system32\\wbem\\wmiprvse.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.174",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.185",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\system32\\wbem\\wmiprvse.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.224",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.248",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Program Files\\Velociraptor\\Velociraptor.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.254",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\system32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.284",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.304",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\VSSVC.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.346",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.450",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.462",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.516",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Program Files\\Velociraptor\\Velociraptor.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.530",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.548",
+            "behavior": "NtCreateFile",
+            "image": "C:\\Program Files\\Velociraptor\\Velociraptor.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.555",
+            "behavior": "CreateNamedPipe",
+            "image": "C:\\Program Files\\Velociraptor\\Velociraptor.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.555",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.581",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.583",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.601",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.630",
+            "behavior": "CreateNamedPipe",
+            "image": "C:\\Program Files\\Velociraptor\\Velociraptor.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.631",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.634",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.637",
+            "behavior": "NtCreateKey",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-05-27 10:44:25.667",
+            "behavior": "CreateNamedPipe",
+            "image": "C:\\Program Files\\Velociraptor\\Velociraptor.exe",
+            "pid": "",
+            "detail": ""
+        }
+    ],
+    "phase_count": 4,
+    "tactic_coverage": [
+        "Execution",
+        "Persistence",
+        "Defense Evasion",
+        "Command and Control"
+    ],
+    "mapped_ttps_count": 7,
+    "verdict": {
+        "label": "Likely Malware / RAT",
+        "icon": "\ud83d\udfe0",
+        "risk_category": "High",
+        "confirmed_ttp_count": 0,
+        "tactic_count": 4
+    },
+    "all_scores": [
+        {
+            "ttp": "T1071.004",
+            "technique_name": "DNS",
+            "tactic": "Command and Control",
+            "final_confidence": 0.305,
+            "confidence": 0.305,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (network-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.305,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-11-001"
+            ],
+            "matched_indicators": [
+                "DnsQuery"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1564.004",
+            "technique_name": "NTFS File Attributes",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.305,
+            "confidence": 0.305,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.305,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-08-001"
+            ],
+            "matched_indicators": [
+                "NtCreateFile"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1574.002",
+            "technique_name": "DLL Side-Loading",
+            "tactic": "Persistence",
+            "final_confidence": 0.273,
+            "confidence": 0.273,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.273,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-11-003"
+            ],
+            "matched_indicators": [
+                "LdrLoadDll"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1059.001",
+            "technique_name": "PowerShell",
+            "tactic": "Execution",
+            "final_confidence": 0.264,
+            "confidence": 0.264,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (2 rules \u2014 moderate): +0.12",
+                "Analytic Quality (avg engine trust 0.50): +0.09",
+                "Indicator Quality (solid evidence): +0.10",
+                "Penalty \u2014 indicators unclassified (no host or network tag): -0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03"
+            ],
+            "analytic_confidence": 0.264,
+            "rule_count": 2,
+            "supporting_rules": [
+                "tree:powershell_execution",
+                "tree:wscript_spawns_powershell"
+            ],
+            "matched_indicators": [
+                "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1559.001",
+            "technique_name": "Component Object Model",
+            "tactic": "Execution",
+            "final_confidence": 0.195,
+            "confidence": 0.195,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.75): +0.14",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08"
+            ],
+            "analytic_confidence": 0.195,
+            "rule_count": 1,
+            "supporting_rules": [
+                "sigma:named_pipe"
+            ],
+            "matched_indicators": [
+                "CreateNamedPipe"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1105",
+            "technique_name": "Ingress Tool Transfer",
+            "tactic": "Command and Control",
+            "final_confidence": 0.048,
+            "confidence": 0.048,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.50): +0.09",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Penalty \u2014 indicators unclassified (no host or network tag): -0.08",
+                "Severity Multiplier (high \u00d7 1.15): -0.00",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.048,
+            "rule_count": 1,
+            "supporting_rules": [
+                "tree:certutil_execution"
+            ],
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe->c:\\windows\\system32\\certutil.exe"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1053",
+            "technique_name": "Scheduled Task/Job",
+            "tactic": "Execution",
+            "final_confidence": 0.02,
+            "confidence": 0.02,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.50): +0.09",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Penalty \u2014 indicators unclassified (no host or network tag): -0.08"
+            ],
+            "analytic_confidence": 0.02,
+            "rule_count": 1,
+            "supporting_rules": [
+                "tree:schtasks_execution"
+            ],
+            "matched_indicators": [
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\schtasks.exe"
+            ],
+            "max_severity": "medium"
+        }
+    ],
+    "process_tree_ascii": "\u2514\u2500\u2500 System\n\u2514\u2500\u2500 C:\\Windows\\sysmon64.exe\n\u2514\u2500\u2500 C:\\Program Files\\Velociraptor\\Velociraptor.exe\n    \u251c\u2500\u2500 C:\\Windows\\sysmon64.exe\n    \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\conhost.exe\n    \u251c\u2500\u2500 C:\\Windows\\sysmon64.exe\n    \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\conhost.exe\n    \u251c\u2500\u2500 C:\\Windows\\sysmon64.exe\n    \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\conhost.exe\n    \u2514\u2500\u2500 C:\\Windows\\System32\\sc.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\wbem\\WmiPrvSE.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\VSSVC.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\sysmon64.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\wbem\\unsecapp.exe\n\u2514\u2500\u2500 C:\\Windows\\ADWS\\Microsoft.ActiveDirectory.WebServices.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\dns.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\cmd.exe\n    \u2514\u2500\u2500 C:\\Windows\\System32\\nslookup.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\lsass.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\DFSRs.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\LogonUI.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\LockAppHost.exe\n\u2514\u2500\u2500 C:\\Windows\\Explorer.EXE\n    \u251c\u2500\u2500 C:\\Program Files\\7-Zip\\7zG.exe\n    \u251c\u2500\u2500 C:\\Users\\Administrator\\Desktop\\ProcessMonitorPortable\\ProcessMonitorPortable.exe\n    \u2502   \u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\ProcessMonitorPortable\\App\\ProcessMonitor\\Procmon64.exe\n    \u251c\u2500\u2500 C:\\Program Files\\7-Zip\\7zG.exe\n    \u251c\u2500\u2500 C:\\Program Files\\7-Zip\\7zG.exe\n    \u251c\u2500\u2500 C:\\Program Files\\7-Zip\\7zG.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\wscript.exe\n    \u2502   \u251c\u2500\u2500 C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n    \u2502   \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\certutil.exe\n    \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\wscript.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Internet Explorer\\iexplore.exe\n    \u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\f6827dc5af661fbb4bf64bc625c78283ef836c6985bb2bfb836bd0c8d5397332.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Program Files\\Velociraptor\\Velociraptor.exe\n    \u251c\u2500\u2500 C:\\Windows\\sysmon64.exe\n    \u2514\u2500\u2500 C:\\Windows\\System32\\sc.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\lsass.exe\n\u2514\u2500\u2500 C:\\Windows\\SysWOW64\\dllhost.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\compattelrunner.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\slui.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\slui.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\dfsrs.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\InstallAgent.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\WerFault.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.14393.693_none_42ff55c9655f38bf\\TiWorker.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\taskhostw.exe\n    \u2514\u2500\u2500 C:\\Windows\\System32\\bcdedit.exe\n\u2514\u2500\u2500 C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\ngentask.exe\n\u2514\u2500\u2500 C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\ngentask.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\tasklist.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\ipconfig.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\net.exe\n    \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\net1.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\NETSTAT.EXE\n    \u2514\u2500\u2500 C:\\Windows\\System32\\systeminfo.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\sdiagnhost.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpUXSrv.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MsMpEng.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u2502   \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u2502   \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u2502       \u2514\u2500\u2500 C:\\Windows\\System32\\cmd.exe\n    \u2502           \u251c\u2500\u2500 C:\\Windows\\System32\\chcp.com\n    \u2502           \u2514\u2500\u2500 C:\\Windows\\System32\\cmd.exe\n    \u2502               \u251c\u2500\u2500 C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n    \u2502               \u251c\u2500\u2500 C:\\Windows\\System32\\tasklist.exe\n    \u2502               \u251c\u2500\u2500 C:\\Windows\\System32\\ipconfig.exe\n    \u2502               \u2514\u2500\u2500 C:\\Windows\\System32\\net.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\services.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\VSSVC.exe\n    \u251c\u2500\u2500 C:\\Windows\\servicing\\TrustedInstaller.exe\n    \u2514\u2500\u2500 C:\\Windows\\System32\\cmd.exe\n        \u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n            \u251c\u2500\u2500 C:\\Windows\\System32\\cmd.exe\n            \u2502   \u251c\u2500\u2500 C:\\Windows\\System32\\chcp.com\n            \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\cmd.exe\n            \u2502       \u251c\u2500\u2500 C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n            \u2502       \u251c\u2500\u2500 C:\\Windows\\System32\\tasklist.exe\n            \u2502       \u251c\u2500\u2500 C:\\Windows\\System32\\ipconfig.exe\n            \u2502       \u251c\u2500\u2500 C:\\Windows\\System32\\ROUTE.EXE\n            \u2502       \u251c\u2500\u2500 C:\\Windows\\System32\\net.exe\n            \u2502       \u2502   \u251c\u2500\u2500 C:\\Windows\\System32\\net1.exe\n            \u2502       \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\chcp.com\n            \u2502       \u251c\u2500\u2500 C:\\Windows\\System32\\NETSTAT.EXE\n            \u2502       \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\net1.exe\n            \u2502       \u2514\u2500\u2500 C:\\Windows\\System32\\systeminfo.exe\n            \u2514\u2500\u2500 C:\\Windows\\System32\\cmd.exe\n                \u251c\u2500\u2500 C:\\Windows\\System32\\chcp.com\n                \u2514\u2500\u2500 C:\\Windows\\System32\\cmd.exe\n                    \u251c\u2500\u2500 C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n                    \u251c\u2500\u2500 C:\\Windows\\System32\\tasklist.exe\n                    \u251c\u2500\u2500 C:\\Windows\\System32\\NETSTAT.EXE\n                    \u2514\u2500\u2500 C:\\Windows\\System32\\systeminfo.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\CompatTelRunner.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\cleanmgr.exe\n    \u2514\u2500\u2500 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\0E8908B0-802B-4DAE-9A66-0F0D0F2811BF\\DismHost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\OpenWith.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Internet Explorer\\iexplore.exe\n        \u251c\u2500\u2500 C:\\Program Files (x86)\\Internet Explorer\\iexplore.exe\n        \u251c\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n        \u2502   \u2514\u2500\u2500 C:\\Windows\\System32\\schtasks.exe\n        \u251c\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n        \u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\OpenWith.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\OpenWith.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Internet Explorer\\iexplore.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\dfssvc.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\svchost.exe\n",
+    "graph_summary": [
+        {
+            "source": "proc:4",
+            "relation": "created_or_modified",
+            "target": "stem32\\LogFiles\\WMI\\RtBackup\\EtwRTVelociraptor.etl"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "rsion\\WinTrust\\Trust Providers\\Software Publishing"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "T\\Software\\Microsoft\\SystemCertificates\\Disallowed"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "crosoft\\SystemCertificates\\Disallowed\\Certificates"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "tware\\Microsoft\\SystemCertificates\\Disallowed\\CRLs"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "tware\\Microsoft\\SystemCertificates\\Disallowed\\CTLs"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "e\\Policies\\Microsoft\\SystemCertificates\\Disallowed"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "icies\\Microsoft\\SystemCertificates\\Disallowed\\CRLs"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "icies\\Microsoft\\SystemCertificates\\Disallowed\\CTLs"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "M\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "TWARE\\Microsoft\\SystemCertificates\\Disallowed\\CRLs"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "TWARE\\Microsoft\\SystemCertificates\\Disallowed\\CTLs"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "E\\Policies\\Microsoft\\SystemCertificates\\Disallowed"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "FTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "oft\\EnterpriseCertificates\\Disallowed\\Certificates"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "E\\Microsoft\\EnterpriseCertificates\\Disallowed\\CRLs"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "E\\Microsoft\\EnterpriseCertificates\\Disallowed\\CTLs"
+        },
+        {
+            "source": "proc:4696",
+            "relation": "modified",
+            "target": "rrentControlSet\\Services\\SysmonDrv\\Parameters\\Stop"
+        },
+        {
+            "source": "proc:3992",
+            "relation": "modified",
+            "target": "reg:HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM"
+        },
+        {
+            "source": "proc:3992",
+            "relation": "created_or_modified",
+            "target": "le:C:\\Program Files\\Velociraptor\\Tools\\tmp71793240"
+        },
+        {
+            "source": "proc:3992",
+            "relation": "created",
+            "target": "pipe:<Anonymous Pipe>"
+        },
+        {
+            "source": "proc:3992",
+            "relation": "created",
+            "target": "proc:4908"
+        },
+        {
+            "source": "proc:3992",
+            "relation": "created",
+            "target": "proc:5124"
+        },
+        {
+            "source": "proc:3992",
+            "relation": "created",
+            "target": "proc:5364"
+        },
+        {
+            "source": "proc:3992",
+            "relation": "connected",
+            "target": "net:WIN-AREA23PG7FQ"
+        },
+        {
+            "source": "proc:3992",
+            "relation": "connected",
+            "target": "net:187.34.169.192.in-addr.arpa."
+        },
+        {
+            "source": "proc:3992",
+            "relation": "created",
+            "target": "proc:2548"
+        },
+        {
+            "source": "proc:380",
+            "relation": "modified",
+            "target": "reg:HKCR"
+        },
+        {
+            "source": "proc:380",
+            "relation": "connected",
+            "target": "net:WIN-AREA23PG7FQ.CHILD.APT.LOCAL"
+        },
+        {
+            "source": "proc:6092",
+            "relation": "modified",
+            "target": "reg:HKLM\\SOFTWARE"
+        },
+        {
+            "source": "proc:6092",
+            "relation": "modified",
+            "target": "reg:HKLM\\SOFTWARE\\Microsoft"
+        },
+        {
+            "source": "proc:6092",
+            "relation": "modified",
+            "target": "reg:HKLM\\SOFTWARE\\Microsoft\\Wbem"
+        },
+        {
+            "source": "proc:6092",
+            "relation": "modified",
+            "target": "reg:HKCR"
+        },
+        {
+            "source": "proc:860",
+            "relation": "created",
+            "target": "proc:6092"
+        },
+        {
+            "source": "proc:860",
+            "relation": "created",
+            "target": "proc:5008"
+        },
+        {
+            "source": "proc:860",
+            "relation": "created",
+            "target": "proc:3180"
+        },
+        {
+            "source": "proc:640",
+            "relation": "created",
+            "target": "proc:3532"
+        },
+        {
+            "source": "proc:640",
+            "relation": "created",
+            "target": "proc:1176"
+        },
+        {
+            "source": "proc:640",
+            "relation": "created",
+            "target": "proc:2216"
+        },
+        {
+            "source": "proc:4908",
+            "relation": "created",
+            "target": "proc:5244"
+        }
+    ]
+}

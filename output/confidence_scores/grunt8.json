@@ -1,0 +1,150 @@
+{
+    "sample_name": "grunt8",
+    "scores": [
+        {
+            "ttp": "T1112",
+            "technique_name": "Modify Registry",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.253,
+            "confidence": 0.253,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (solid evidence): +0.10",
+                "Domain Evidence (host-centric): +0.08",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02"
+            ],
+            "analytic_confidence": 0.253,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-03-003"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry",
+                "RegSetValueEx"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1071.004",
+            "technique_name": "DNS",
+            "tactic": "Command and Control",
+            "final_confidence": 0.225,
+            "confidence": 0.225,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (network-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02"
+            ],
+            "analytic_confidence": 0.225,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-11-001"
+            ],
+            "matched_indicators": [
+                "DnsQuery"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1564.004",
+            "technique_name": "NTFS File Attributes",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.225,
+            "confidence": 0.225,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02"
+            ],
+            "analytic_confidence": 0.225,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-08-001"
+            ],
+            "matched_indicators": [
+                "NtCreateFile"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1574.002",
+            "technique_name": "DLL Side-Loading",
+            "tactic": "Persistence",
+            "final_confidence": 0.193,
+            "confidence": 0.193,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution']): -0.02"
+            ],
+            "analytic_confidence": 0.193,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-11-003"
+            ],
+            "matched_indicators": [
+                "LdrLoadDll"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1547.001",
+            "technique_name": "Registry Run Keys / Startup Folder",
+            "tactic": "Persistence",
+            "final_confidence": 0.175,
+            "confidence": 0.175,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.75): +0.14",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution']): -0.02"
+            ],
+            "analytic_confidence": 0.175,
+            "rule_count": 1,
+            "supporting_rules": [
+                "sigma:registry_run_key"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry"
+            ],
+            "max_severity": "medium"
+        }
+    ],
+    "summary": {
+        "confirmed": [],
+        "probable": [],
+        "possible": [],
+        "weak": [
+            "T1112",
+            "T1071.004",
+            "T1564.004",
+            "T1574.002",
+            "T1547.001"
+        ]
+    }
+}

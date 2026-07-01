@@ -1,0 +1,390 @@
+{
+    "sample_name": "MagicRatLogs",
+    "total_hits": 20,
+    "hits": [
+        {
+            "rule_id": "CAR-2020-08-001",
+            "rule_name": "NTFS ADS Execution - System Utilities",
+            "engine": "car",
+            "ttp": "T1564.004",
+            "tactic": "Defense Evasion",
+            "confidence": 0.75,
+            "matched_indicators": [
+                "NtCreateFile"
+            ],
+            "matched_fields": {},
+            "severity": "high",
+            "description": "Detects execution from NTFS alternate data streams"
+        },
+        {
+            "rule_id": "CAR-2019-11-001",
+            "rule_name": "DNS Tunneling / DGA Activity",
+            "engine": "car",
+            "ttp": "T1071.004",
+            "tactic": "Command and Control",
+            "confidence": 0.75,
+            "matched_indicators": [
+                "DnsQuery"
+            ],
+            "matched_fields": {},
+            "severity": "high",
+            "description": "Detects suspicious DNS queries indicative of C2 or DGA"
+        },
+        {
+            "rule_id": "CAR-2020-11-003",
+            "rule_name": "DLL Side-Loading",
+            "engine": "car",
+            "ttp": "T1574.002",
+            "tactic": "Persistence",
+            "confidence": 0.5,
+            "matched_indicators": [
+                "LdrLoadDll"
+            ],
+            "matched_fields": {},
+            "severity": "medium",
+            "description": "Detects unsigned DLLs loaded by signed binaries"
+        },
+        {
+            "rule_id": "sigma:named_pipe",
+            "rule_name": "Suspicious Named Pipe Created",
+            "engine": "sigma",
+            "ttp": "T1559.001",
+            "tactic": "Execution",
+            "confidence": 0.5,
+            "matched_indicators": [
+                "CreateNamedPipe"
+            ],
+            "matched_fields": {},
+            "severity": "medium",
+            "description": "Unusual named pipe created for IPC"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\wscript.exe",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:wscript_spawns_powershell",
+            "rule_name": "WScript Spawns PowerShell",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\wscript.exe",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "WScript spawned PowerShell"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:certutil_execution",
+            "rule_name": "Certutil Execution",
+            "engine": "process_tree",
+            "ttp": "T1105",
+            "tactic": "Command and Control",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe->c:\\windows\\system32\\certutil.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                "image": "c:\\windows\\system32\\certutil.exe"
+            },
+            "severity": "high",
+            "description": "Certutil executed, potentially for payload download"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\wscript.exe",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:wscript_spawns_powershell",
+            "rule_name": "WScript Spawns PowerShell",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\wscript.exe",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "WScript spawned PowerShell"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\cmd.exe",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\cmd.exe",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:schtasks_execution",
+            "rule_name": "Scheduled Tasks Execution",
+            "engine": "process_tree",
+            "ttp": "T1053",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\schtasks.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\cmd.exe",
+                "image": "c:\\windows\\system32\\schtasks.exe"
+            },
+            "severity": "medium",
+            "description": "Scheduled Tasks utility executed"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\cmd.exe",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\windows\\system32\\cmd.exe",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        }
+    ],
+    "ttp_summary": [
+        {
+            "ttp": "T1564.004",
+            "tactic": "Defense Evasion",
+            "rule_count": 1,
+            "max_confidence": 0.75,
+            "max_severity": "high",
+            "rules": [
+                "CAR-2020-08-001"
+            ]
+        },
+        {
+            "ttp": "T1071.004",
+            "tactic": "Command and Control",
+            "rule_count": 1,
+            "max_confidence": 0.75,
+            "max_severity": "high",
+            "rules": [
+                "CAR-2019-11-001"
+            ]
+        },
+        {
+            "ttp": "T1574.002",
+            "tactic": "Persistence",
+            "rule_count": 1,
+            "max_confidence": 0.5,
+            "max_severity": "medium",
+            "rules": [
+                "CAR-2020-11-003"
+            ]
+        },
+        {
+            "ttp": "T1559.001",
+            "tactic": "Execution",
+            "rule_count": 1,
+            "max_confidence": 0.5,
+            "max_severity": "medium",
+            "rules": [
+                "sigma:named_pipe"
+            ]
+        }
+    ],
+    "ttps_triggered": [
+        "T1071.004",
+        "T1559.001",
+        "T1564.004",
+        "T1574.002",
+        "T1059.001",
+        "T1105",
+        "T1053"
+    ],
+    "engines": {
+        "car": 3,
+        "sigma": 1,
+        "custom": 0
+    }
+}

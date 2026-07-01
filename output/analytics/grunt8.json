@@ -1,0 +1,141 @@
+{
+    "sample_name": "grunt8",
+    "total_hits": 5,
+    "hits": [
+        {
+            "rule_id": "CAR-2020-08-001",
+            "rule_name": "NTFS ADS Execution - System Utilities",
+            "engine": "car",
+            "ttp": "T1564.004",
+            "tactic": "Defense Evasion",
+            "confidence": 0.75,
+            "matched_indicators": [
+                "NtCreateFile"
+            ],
+            "matched_fields": {},
+            "severity": "high",
+            "description": "Detects execution from NTFS alternate data streams"
+        },
+        {
+            "rule_id": "CAR-2019-11-001",
+            "rule_name": "DNS Tunneling / DGA Activity",
+            "engine": "car",
+            "ttp": "T1071.004",
+            "tactic": "Command and Control",
+            "confidence": 0.75,
+            "matched_indicators": [
+                "DnsQuery"
+            ],
+            "matched_fields": {},
+            "severity": "high",
+            "description": "Detects suspicious DNS queries indicative of C2 or DGA"
+        },
+        {
+            "rule_id": "CAR-2019-03-003",
+            "rule_name": "Remote Registry",
+            "engine": "car",
+            "ttp": "T1112",
+            "tactic": "Defense Evasion",
+            "confidence": 0.5,
+            "matched_indicators": [
+                "PersistenceRegistry",
+                "RegSetValueEx"
+            ],
+            "matched_fields": {},
+            "severity": "medium",
+            "description": "Detects suspicious registry modification for persistence"
+        },
+        {
+            "rule_id": "CAR-2020-11-003",
+            "rule_name": "DLL Side-Loading",
+            "engine": "car",
+            "ttp": "T1574.002",
+            "tactic": "Persistence",
+            "confidence": 0.5,
+            "matched_indicators": [
+                "LdrLoadDll"
+            ],
+            "matched_fields": {},
+            "severity": "medium",
+            "description": "Detects unsigned DLLs loaded by signed binaries"
+        },
+        {
+            "rule_id": "sigma:registry_run_key",
+            "rule_name": "Registry Run Key Modification",
+            "engine": "sigma",
+            "ttp": "T1547.001",
+            "tactic": "Persistence",
+            "confidence": 0.5,
+            "matched_indicators": [
+                "PersistenceRegistry"
+            ],
+            "matched_fields": {},
+            "severity": "medium",
+            "description": "Run/RunOnce key modified for persistence"
+        }
+    ],
+    "ttp_summary": [
+        {
+            "ttp": "T1564.004",
+            "tactic": "Defense Evasion",
+            "rule_count": 1,
+            "max_confidence": 0.75,
+            "max_severity": "high",
+            "rules": [
+                "CAR-2020-08-001"
+            ]
+        },
+        {
+            "ttp": "T1071.004",
+            "tactic": "Command and Control",
+            "rule_count": 1,
+            "max_confidence": 0.75,
+            "max_severity": "high",
+            "rules": [
+                "CAR-2019-11-001"
+            ]
+        },
+        {
+            "ttp": "T1112",
+            "tactic": "Defense Evasion",
+            "rule_count": 1,
+            "max_confidence": 0.5,
+            "max_severity": "medium",
+            "rules": [
+                "CAR-2019-03-003"
+            ]
+        },
+        {
+            "ttp": "T1574.002",
+            "tactic": "Persistence",
+            "rule_count": 1,
+            "max_confidence": 0.5,
+            "max_severity": "medium",
+            "rules": [
+                "CAR-2020-11-003"
+            ]
+        },
+        {
+            "ttp": "T1547.001",
+            "tactic": "Persistence",
+            "rule_count": 1,
+            "max_confidence": 0.5,
+            "max_severity": "medium",
+            "rules": [
+                "sigma:registry_run_key"
+            ]
+        }
+    ],
+    "ttps_triggered": [
+        "T1071.004",
+        "T1112",
+        "T1547.001",
+        "T1564.004",
+        "T1574.002"
+    ],
+    "engines": {
+        "car": 4,
+        "sigma": 1,
+        "custom": 0
+    }
+}

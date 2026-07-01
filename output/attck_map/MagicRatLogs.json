@@ -1,0 +1,161 @@
+{
+    "sample_name": "MagicRatLogs",
+    "total_techniques": 7,
+    "total_tactics": 4,
+    "tactics_observed": [
+        "Execution",
+        "Persistence",
+        "Defense Evasion",
+        "Command and Control"
+    ],
+    "tactic_coverage": {
+        "Execution": {
+            "techniques": [
+                "T1053",
+                "T1059.001",
+                "T1559.001"
+            ],
+            "technique_count": 3,
+            "max_confidence": 0.8
+        },
+        "Command and Control": {
+            "techniques": [
+                "T1105",
+                "T1071.004"
+            ],
+            "technique_count": 2,
+            "max_confidence": 0.8
+        },
+        "Defense Evasion": {
+            "techniques": [
+                "T1564.004"
+            ],
+            "technique_count": 1,
+            "max_confidence": 0.75
+        },
+        "Persistence": {
+            "techniques": [
+                "T1574.002"
+            ],
+            "technique_count": 1,
+            "max_confidence": 0.5
+        }
+    },
+    "techniques": [
+        {
+            "technique_id": "T1053",
+            "technique_name": "Scheduled Task/Job",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "max_severity": "medium",
+            "source_engines": [
+                "process_tree"
+            ],
+            "rule_ids": [
+                "tree:schtasks_execution"
+            ],
+            "matched_indicators": [
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\schtasks.exe"
+            ]
+        },
+        {
+            "technique_id": "T1059.001",
+            "technique_name": "PowerShell",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "max_severity": "high",
+            "source_engines": [
+                "process_tree"
+            ],
+            "rule_ids": [
+                "tree:powershell_execution",
+                "tree:wscript_spawns_powershell"
+            ],
+            "matched_indicators": [
+                "c:\\windows\\system32\\wscript.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\windows\\system32\\cmd.exe->c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe"
+            ]
+        },
+        {
+            "technique_id": "T1105",
+            "technique_name": "Ingress Tool Transfer",
+            "tactic": "Command and Control",
+            "confidence": 0.8,
+            "max_severity": "high",
+            "source_engines": [
+                "process_tree"
+            ],
+            "rule_ids": [
+                "tree:certutil_execution"
+            ],
+            "matched_indicators": [
+                "c:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe->c:\\windows\\system32\\certutil.exe"
+            ]
+        },
+        {
+            "technique_id": "T1071.004",
+            "technique_name": "DNS",
+            "tactic": "Command and Control",
+            "confidence": 0.75,
+            "max_severity": "high",
+            "source_engines": [
+                "car"
+            ],
+            "rule_ids": [
+                "CAR-2019-11-001"
+            ],
+            "matched_indicators": [
+                "DnsQuery"
+            ]
+        },
+        {
+            "technique_id": "T1564.004",
+            "technique_name": "NTFS File Attributes",
+            "tactic": "Defense Evasion",
+            "confidence": 0.75,
+            "max_severity": "high",
+            "source_engines": [
+                "car"
+            ],
+            "rule_ids": [
+                "CAR-2020-08-001"
+            ],
+            "matched_indicators": [
+                "NtCreateFile"
+            ]
+        },
+        {
+            "technique_id": "T1559.001",
+            "technique_name": "Component Object Model",
+            "tactic": "Execution",
+            "confidence": 0.5,
+            "max_severity": "medium",
+            "source_engines": [
+                "sigma"
+            ],
+            "rule_ids": [
+                "sigma:named_pipe"
+            ],
+            "matched_indicators": [
+                "CreateNamedPipe"
+            ]
+        },
+        {
+            "technique_id": "T1574.002",
+            "technique_name": "DLL Side-Loading",
+            "tactic": "Persistence",
+            "confidence": 0.5,
+            "max_severity": "medium",
+            "source_engines": [
+                "car"
+            ],
+            "rule_ids": [
+                "CAR-2020-11-003"
+            ],
+            "matched_indicators": [
+                "LdrLoadDll"
+            ]
+        }
+    ]
+}

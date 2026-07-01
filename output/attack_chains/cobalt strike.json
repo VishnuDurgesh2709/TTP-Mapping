@@ -1,0 +1,893 @@
+{
+    "sample_name": "cobalt strike",
+    "chain_id": "dynamic_graph_chain_01",
+    "chain_summary": "4-phase attack chain detected across 4 tactics. Chain confidence: 0.28. Threat Score: 60.2/100. Verdict: Likely Malware / RAT. Confirmed TTPs: none.",
+    "kill_chain": [
+        {
+            "phase_id": "phase_4",
+            "tactic": "Execution",
+            "tactics": [
+                "Execution"
+            ],
+            "ttps": [
+                "T1059.001"
+            ],
+            "max_confidence": 0.057,
+            "phase": 4,
+            "phase_confidence": 0.057,
+            "indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital--pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\administrator\\appdata\\local\\temp\\rem\\rems.exe->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "sequence_bonus": 0.0,
+            "techniques": [
+                {
+                    "ttp": "T1059.001",
+                    "technique_name": "PowerShell",
+                    "confidence": 0.057,
+                    "tier": "weak",
+                    "indicators": [
+                        "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital--pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                        "c:\\users\\admini~1\\appdata\\local\\temp\\documento.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                        "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                        "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                        "c:\\users\\administrator\\appdata\\local\\temp\\rem\\rems.exe->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+                    ],
+                    "rules_fired": [
+                        "tree:powershell_execution"
+                    ],
+                    "severity": "high"
+                }
+            ]
+        },
+        {
+            "phase_id": "phase_5",
+            "tactic": "Persistence",
+            "tactics": [
+                "Persistence"
+            ],
+            "ttps": [
+                "T1574.002",
+                "T1547.001"
+            ],
+            "max_confidence": 0.323,
+            "phase": 5,
+            "phase_confidence": 0.323,
+            "indicators": [
+                "PersistenceRegistry",
+                "LdrLoadDll"
+            ],
+            "sequence_bonus": 0.05,
+            "techniques": [
+                {
+                    "ttp": "T1574.002",
+                    "technique_name": "DLL Side-Loading",
+                    "confidence": 0.273,
+                    "tier": "weak",
+                    "indicators": [
+                        "LdrLoadDll"
+                    ],
+                    "rules_fired": [
+                        "CAR-2020-11-003"
+                    ],
+                    "severity": "medium"
+                },
+                {
+                    "ttp": "T1547.001",
+                    "technique_name": "Registry Run Keys / Startup Folder",
+                    "confidence": 0.255,
+                    "tier": "weak",
+                    "indicators": [
+                        "PersistenceRegistry"
+                    ],
+                    "rules_fired": [
+                        "sigma:registry_run_key"
+                    ],
+                    "severity": "medium"
+                }
+            ]
+        },
+        {
+            "phase_id": "phase_7",
+            "tactic": "Defense Evasion",
+            "tactics": [
+                "Defense Evasion"
+            ],
+            "ttps": [
+                "T1112",
+                "T1564.004",
+                "T1127"
+            ],
+            "max_confidence": 0.383,
+            "phase": 7,
+            "phase_confidence": 0.383,
+            "indicators": [
+                "NtCreateFile",
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe",
+                "RegSetValueEx",
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe",
+                "PersistenceRegistry"
+            ],
+            "sequence_bonus": 0.05,
+            "techniques": [
+                {
+                    "ttp": "T1112",
+                    "technique_name": "Modify Registry",
+                    "confidence": 0.333,
+                    "tier": "weak",
+                    "indicators": [
+                        "PersistenceRegistry",
+                        "RegSetValueEx"
+                    ],
+                    "rules_fired": [
+                        "CAR-2019-03-003"
+                    ],
+                    "severity": "medium"
+                },
+                {
+                    "ttp": "T1564.004",
+                    "technique_name": "NTFS File Attributes",
+                    "confidence": 0.305,
+                    "tier": "weak",
+                    "indicators": [
+                        "NtCreateFile"
+                    ],
+                    "rules_fired": [
+                        "CAR-2020-08-001"
+                    ],
+                    "severity": "high"
+                },
+                {
+                    "ttp": "T1127",
+                    "technique_name": "Trusted Developer Utilities Proxy Execution",
+                    "confidence": 0.048,
+                    "tier": "weak",
+                    "indicators": [
+                        "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe",
+                        "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+                    ],
+                    "rules_fired": [
+                        "tree:msbuild_proxy_execution"
+                    ],
+                    "severity": "high"
+                }
+            ]
+        },
+        {
+            "phase_id": "phase_12",
+            "tactic": "Command and Control",
+            "tactics": [
+                "Command and Control"
+            ],
+            "ttps": [
+                "T1071.004"
+            ],
+            "max_confidence": 0.355,
+            "phase": 12,
+            "phase_confidence": 0.355,
+            "indicators": [
+                "DnsQuery"
+            ],
+            "sequence_bonus": 0.05,
+            "techniques": [
+                {
+                    "ttp": "T1071.004",
+                    "technique_name": "DNS",
+                    "confidence": 0.305,
+                    "tier": "weak",
+                    "indicators": [
+                        "DnsQuery"
+                    ],
+                    "rules_fired": [
+                        "CAR-2019-11-001"
+                    ],
+                    "severity": "high"
+                }
+            ]
+        }
+    ],
+    "transitions": [
+        {
+            "from_tactic": "Execution",
+            "to_tactic": "Persistence",
+            "from_phase": "phase_4",
+            "to_phase": "phase_5",
+            "transition_reason": "Kill-chain progression: Execution stage (phase 4) enabled Persistence (phase 5). Techniques T1059.001 created conditions for T1574.002, T1547.001."
+        },
+        {
+            "from_tactic": "Persistence",
+            "to_tactic": "Defense Evasion",
+            "from_phase": "phase_5",
+            "to_phase": "phase_7",
+            "transition_reason": "Kill-chain progression: Persistence stage (phase 5) enabled Defense Evasion (phase 7). Techniques T1574.002, T1547.001 created conditions for T1112, T1564.004, T1127."
+        },
+        {
+            "from_tactic": "Defense Evasion",
+            "to_tactic": "Command and Control",
+            "from_phase": "phase_7",
+            "to_phase": "phase_12",
+            "transition_reason": "Kill-chain progression: Defense Evasion stage (phase 7) enabled Command and Control (phase 12). Techniques T1112, T1564.004, T1127 created conditions for T1071.004."
+        }
+    ],
+    "chain_confidence": 0.279,
+    "threat_score": 60.2,
+    "ioc_pivots": [
+        "PersistenceRegistry"
+    ],
+    "rich_iocs": [
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital--pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\users\\admini~1\\appdata\\local\\temp\\documento.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\users\\administrator\\appdata\\local\\temp\\rem\\rems.exe->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "DnsQuery"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "NtCreateFile"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "PersistenceRegistry"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "RegSetValueEx"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "LdrLoadDll"
+        }
+    ],
+    "timeline": [
+        {
+            "timestamp": "2026-06-17 09:43:27.286",
+            "behavior": "DnsQuery",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:44:06.662",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Users\\Administrator\\Desktop\\068af8016c36fce5cf1e1a4722c1dc0d6e02cb6ed58b61c2ba99a54d294cc274.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:44:06.694",
+            "behavior": "RegSetValueEx",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:44:38.152",
+            "behavior": "NtCreateFile",
+            "image": "C:\\Users\\Administrator\\Desktop\\068af8016c36fce5cf1e1a4722c1dc0d6e02cb6ed58b61c2ba99a54d294cc274.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:44:43.190",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Users\\Administrator\\AppData\\Roaming\\winapp\\057ae7005b25ebd4be0d0a3611b0cb0c5d01ba5dc47a50b1aa88a43c183bb163.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:45:14.458",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:45:14.517",
+            "behavior": "NtCreateFile",
+            "image": "C:\\Windows\\system32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:45:15.097",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:45:16.472",
+            "behavior": "RegSetValueEx",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:45:28.283",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:46:45.297",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:46:45.473",
+            "behavior": "DnsQuery",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:48:16.350",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:49:36.182",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\servicing\\TrustedInstaller.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:49:36.212",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.14393.693_none_42ff55c9655f38bf\\TiWorker.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:51:16.822",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:58:19.066",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:58:19.363",
+            "behavior": "NtCreateFile",
+            "image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 09:59:09.737",
+            "behavior": "DnsQuery",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 10:00:16.793",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:03.477",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\VSSVC.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:03.555",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:03.604",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\sc.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:22.583",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\servicing\\TrustedInstaller.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:22.830",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.14393.693_none_42ff55c9655f38bf\\TiWorker.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:23.930",
+            "behavior": "NtCreateFile",
+            "image": "C:\\Windows\\system32\\taskhostw.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:24.087",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Program Files\\Windows Defender\\MpUXSrv.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:24.152",
+            "behavior": "NtCreateFile",
+            "image": "C:\\Windows\\system32\\taskhostw.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:24.843",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\sdiagnhost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-23 09:41:24.931",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\ngentask.exe",
+            "pid": "",
+            "detail": ""
+        }
+    ],
+    "phase_count": 4,
+    "tactic_coverage": [
+        "Execution",
+        "Persistence",
+        "Defense Evasion",
+        "Command and Control"
+    ],
+    "mapped_ttps_count": 7,
+    "verdict": {
+        "label": "Likely Malware / RAT",
+        "icon": "\ud83d\udfe0",
+        "risk_category": "High",
+        "confirmed_ttp_count": 0,
+        "tactic_count": 4
+    },
+    "all_scores": [
+        {
+            "ttp": "T1112",
+            "technique_name": "Modify Registry",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.333,
+            "confidence": 0.333,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (solid evidence): +0.10",
+                "Domain Evidence (host-centric): +0.08",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.333,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-03-003"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry",
+                "RegSetValueEx"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1071.004",
+            "technique_name": "DNS",
+            "tactic": "Command and Control",
+            "final_confidence": 0.305,
+            "confidence": 0.305,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (network-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.305,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-11-001"
+            ],
+            "matched_indicators": [
+                "DnsQuery"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1564.004",
+            "technique_name": "NTFS File Attributes",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.305,
+            "confidence": 0.305,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.305,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-08-001"
+            ],
+            "matched_indicators": [
+                "NtCreateFile"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1574.002",
+            "technique_name": "DLL Side-Loading",
+            "tactic": "Persistence",
+            "final_confidence": 0.273,
+            "confidence": 0.273,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.273,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-11-003"
+            ],
+            "matched_indicators": [
+                "LdrLoadDll"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1547.001",
+            "technique_name": "Registry Run Keys / Startup Folder",
+            "tactic": "Persistence",
+            "final_confidence": 0.255,
+            "confidence": 0.255,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.75): +0.14",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.255,
+            "rule_count": 1,
+            "supporting_rules": [
+                "sigma:registry_run_key"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1059.001",
+            "technique_name": "PowerShell",
+            "tactic": "Execution",
+            "final_confidence": 0.057,
+            "confidence": 0.057,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.50): +0.09",
+                "Indicator Quality (solid evidence): +0.10",
+                "Penalty \u2014 indicators unclassified (no host or network tag): -0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.01"
+            ],
+            "analytic_confidence": 0.057,
+            "rule_count": 1,
+            "supporting_rules": [
+                "tree:powershell_execution"
+            ],
+            "matched_indicators": [
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital--pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\administrator\\appdata\\local\\temp\\rem\\rems.exe->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1127",
+            "technique_name": "Trusted Developer Utilities Proxy Execution",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.048,
+            "confidence": 0.048,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.50): +0.09",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Penalty \u2014 indicators unclassified (no host or network tag): -0.08",
+                "Severity Multiplier (high \u00d7 1.15): -0.00",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.048,
+            "rule_count": 1,
+            "supporting_rules": [
+                "tree:msbuild_proxy_execution"
+            ],
+            "matched_indicators": [
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe",
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "max_severity": "high"
+        }
+    ],
+    "process_tree_ascii": "\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\068af8016c36fce5cf1e1a4722c1dc0d6e02cb6ed58b61c2ba99a54d294cc274.exe\n    \u2514\u2500\u2500 C:\\Users\\Administrator\\AppData\\Roaming\\winapp\\057ae7005b25ebd4be0d0a3611b0cb0c5d01ba5dc47a50b1aa88a43c183bb163.exe\n        \u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\svchost.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\servicing\\TrustedInstaller.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\sysmon64.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\sc.exe\n\u2514\u2500\u2500 C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.14393.693_none_42ff55c9655f38bf\\TiWorker.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpUXSrv.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\sdiagnhost.exe\n    \u251c\u2500\u2500 C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe\n    \u2514\u2500\u2500 C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\InstallUtil.exe\n\u2514\u2500\u2500 C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\ngentask.exe\n\u2514\u2500\u2500 C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\ngentask.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MsMpEng.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u251c\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\services.exe\n    \u251c\u2500\u2500 C:\\Windows\\System32\\VSSVC.exe\n    \u2514\u2500\u2500 C:\\Windows\\servicing\\TrustedInstaller.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\CompatTelRunner.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\cleanmgr.exe\n    \u2514\u2500\u2500 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\D3499AFE-EFD0-4009-9D34-37816FE14B74\\DismHost.exe\n\u2514\u2500\u2500 C:\\Program Files\\7-Zip\\7zFM.exe\n\u2514\u2500\u2500 C:\\Program Files\\7-Zip\\7zG.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n\u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\ProcessMonitorPortable\\ProcessMonitorPortable.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\ProcessMonitorPortable\\ProcessMonitorPortable.exe\n    \u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\ProcessMonitorPortable\\App\\ProcessMonitor\\Procmon64.exe\n\u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\5c40b6c237da3b27e96a16f12ecdd659371a438b1fc2f1d998bf131858f4908a.exe\n    \u2514\u2500\u2500 C:\\Windows\\SysWOW64\\cmd.exe\n        \u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\Documento_digital.scr\n            \u2514\u2500\u2500 C:\\Users\\Administrator\\Desktop\\Documento_digital-pdf.exe\n                \u251c\u2500\u2500 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\Documento_digital-pdf.scr\n                \u2502   \u251c\u2500\u2500 C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe\n                \u2502   \u2514\u2500\u2500 C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\MSBuild.exe\n                \u251c\u2500\u2500 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\Documento_digital--pdf.scr\n                \u2502   \u251c\u2500\u2500 C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe\n                \u2502   \u251c\u2500\u2500 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\Documento_digital--pdf.scr\n                \u2502   \u2514\u2500\u2500 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\Documento_digital--pdf.scr\n                \u2502       \u2514\u2500\u2500 C:\\Users\\Administrator\\AppData\\Local\\Temp\\Rem\\rems.exe\n                \u2502           \u2514\u2500\u2500 C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe\n                \u2514\u2500\u2500 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\Documento_digital---pdf.scr\n                    \u2514\u2500\u2500 C:\\Program Files\\Internet Explorer\\iexplore.exe\n                        \u251c\u2500\u2500 C:\\Program Files (x86)\\Internet Explorer\\iexplore.exe\n                        \u251c\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n                        \u251c\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n                        \u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n",
+    "graph_summary": [
+        {
+            "source": "proc:1064",
+            "relation": "connected",
+            "target": "efault-First-Site-Name._sites.dc._msdcs.APT.LOCAL."
+        },
+        {
+            "source": "proc:1064",
+            "relation": "connected",
+            "target": "net:icanhazip.com"
+        },
+        {
+            "source": "proc:1064",
+            "relation": "connected",
+            "target": "net:DC01.CHILD.APT.LOCAL"
+        },
+        {
+            "source": "proc:2148",
+            "relation": "created_or_modified",
+            "target": "0d0a3611b0cb0c5d01ba5dc47a50b1aa88a43c183bb163.exe"
+        },
+        {
+            "source": "proc:2148",
+            "relation": "created",
+            "target": "proc:4784"
+        },
+        {
+            "source": "proc:4052",
+            "relation": "created",
+            "target": "proc:2148"
+        },
+        {
+            "source": "proc:432",
+            "relation": "modified",
+            "target": "1e1a4722c1dc0d6e02cb6ed58b61c2ba99a54d294cc274.exe"
+        },
+        {
+            "source": "proc:4784",
+            "relation": "created",
+            "target": "proc:4528"
+        },
+        {
+            "source": "proc:392",
+            "relation": "created_or_modified",
+            "target": "file:C:\\Windows\\System32\\Tasks\\services update"
+        },
+        {
+            "source": "proc:1180",
+            "relation": "created",
+            "target": "proc:2656"
+        },
+        {
+            "source": "proc:1180",
+            "relation": "created",
+            "target": "proc:2440"
+        },
+        {
+            "source": "proc:1180",
+            "relation": "created",
+            "target": "proc:1172"
+        },
+        {
+            "source": "proc:1180",
+            "relation": "created",
+            "target": "proc:5020"
+        },
+        {
+            "source": "proc:2660",
+            "relation": "connected",
+            "target": "net:icanhazip.com"
+        },
+        {
+            "source": "proc:4884",
+            "relation": "created",
+            "target": "proc:2660"
+        },
+        {
+            "source": "proc:1172",
+            "relation": "created",
+            "target": "proc:3992"
+        },
+        {
+            "source": "proc:1172",
+            "relation": "created",
+            "target": "proc:3728"
+        },
+        {
+            "source": "proc:668",
+            "relation": "created",
+            "target": "proc:5044"
+        },
+        {
+            "source": "proc:884",
+            "relation": "created",
+            "target": "proc:2148"
+        },
+        {
+            "source": "proc:4888",
+            "relation": "created",
+            "target": "proc:3096"
+        },
+        {
+            "source": "proc:388",
+            "relation": "created",
+            "target": "proc:4140"
+        },
+        {
+            "source": "proc:4752",
+            "relation": "created",
+            "target": "proc:3428"
+        },
+        {
+            "source": "proc:3728",
+            "relation": "created_or_modified",
+            "target": "IC~2\\NETWOR~1\\AppData\\Local\\Temp\\mpam-20009ac6.exe"
+        },
+        {
+            "source": "proc:3728",
+            "relation": "created_or_modified",
+            "target": "IC~2\\NETWOR~1\\AppData\\Local\\Temp\\mpam-693debde.exe"
+        },
+        {
+            "source": "proc:4904",
+            "relation": "created",
+            "target": "proc:4244"
+        },
+        {
+            "source": "proc:644",
+            "relation": "created",
+            "target": "proc:4308"
+        },
+        {
+            "source": "proc:644",
+            "relation": "created",
+            "target": "proc:4288"
+        },
+        {
+            "source": "proc:644",
+            "relation": "modified",
+            "target": "\\System\\CurrentControlSet\\Services\\WinDefend\\Start"
+        },
+        {
+            "source": "proc:644",
+            "relation": "configured",
+            "target": "svc:Start"
+        },
+        {
+            "source": "proc:664",
+            "relation": "created",
+            "target": "proc:4584"
+        },
+        {
+            "source": "proc:664",
+            "relation": "created",
+            "target": "proc:4496"
+        },
+        {
+            "source": "proc:864",
+            "relation": "created",
+            "target": "proc:4776"
+        },
+        {
+            "source": "proc:864",
+            "relation": "created",
+            "target": "proc:4544"
+        },
+        {
+            "source": "proc:864",
+            "relation": "created",
+            "target": "proc:5212"
+        },
+        {
+            "source": "proc:864",
+            "relation": "created",
+            "target": "proc:5376"
+        },
+        {
+            "source": "proc:4796",
+            "relation": "created_or_modified",
+            "target": "120d79c-48a4-44d0-b9de-fd42db81f54d\\CL_Utility.ps1"
+        },
+        {
+            "source": "proc:4796",
+            "relation": "created_or_modified",
+            "target": "20d79c-48a4-44d0-b9de-fd42db81f54d\\DiagPackage.dll"
+        },
+        {
+            "source": "proc:4796",
+            "relation": "created_or_modified",
+            "target": "d0-b9de-fd42db81f54d\\RS_AdminDiagnosticHistory.ps1"
+        },
+        {
+            "source": "proc:4796",
+            "relation": "created_or_modified",
+            "target": "48a4-44d0-b9de-fd42db81f54d\\RS_MachineWERQueue.ps1"
+        },
+        {
+            "source": "proc:4796",
+            "relation": "created_or_modified",
+            "target": "-48a4-44d0-b9de-fd42db81f54d\\RS_SyncSystemTime.ps1"
+        }
+    ]
+}

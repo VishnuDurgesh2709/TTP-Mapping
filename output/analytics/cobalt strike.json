@@ -1,0 +1,2948 @@
+{
+    "sample_name": "cobalt strike",
+    "total_hits": 170,
+    "hits": [
+        {
+            "rule_id": "CAR-2020-08-001",
+            "rule_name": "NTFS ADS Execution - System Utilities",
+            "engine": "car",
+            "ttp": "T1564.004",
+            "tactic": "Defense Evasion",
+            "confidence": 0.75,
+            "matched_indicators": [
+                "NtCreateFile"
+            ],
+            "matched_fields": {},
+            "severity": "high",
+            "description": "Detects execution from NTFS alternate data streams"
+        },
+        {
+            "rule_id": "CAR-2019-11-001",
+            "rule_name": "DNS Tunneling / DGA Activity",
+            "engine": "car",
+            "ttp": "T1071.004",
+            "tactic": "Command and Control",
+            "confidence": 0.75,
+            "matched_indicators": [
+                "DnsQuery"
+            ],
+            "matched_fields": {},
+            "severity": "high",
+            "description": "Detects suspicious DNS queries indicative of C2 or DGA"
+        },
+        {
+            "rule_id": "CAR-2019-03-003",
+            "rule_name": "Remote Registry",
+            "engine": "car",
+            "ttp": "T1112",
+            "tactic": "Defense Evasion",
+            "confidence": 0.5,
+            "matched_indicators": [
+                "PersistenceRegistry",
+                "RegSetValueEx"
+            ],
+            "matched_fields": {},
+            "severity": "medium",
+            "description": "Detects suspicious registry modification for persistence"
+        },
+        {
+            "rule_id": "CAR-2020-11-003",
+            "rule_name": "DLL Side-Loading",
+            "engine": "car",
+            "ttp": "T1574.002",
+            "tactic": "Persistence",
+            "confidence": 0.5,
+            "matched_indicators": [
+                "LdrLoadDll"
+            ],
+            "matched_fields": {},
+            "severity": "medium",
+            "description": "Detects unsigned DLLs loaded by signed binaries"
+        },
+        {
+            "rule_id": "sigma:registry_run_key",
+            "rule_name": "Registry Run Key Modification",
+            "engine": "sigma",
+            "ttp": "T1547.001",
+            "tactic": "Persistence",
+            "confidence": 0.5,
+            "matched_indicators": [
+                "PersistenceRegistry"
+            ],
+            "matched_fields": {},
+            "severity": "medium",
+            "description": "Run/RunOnce key modified for persistence"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital--pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital--pdf.scr",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\users\\admini~1\\appdata\\local\\temp\\documento.scr",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\users\\administrator\\appdata\\local\\temp\\rem\\rems.exe->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "c:\\users\\administrator\\appdata\\local\\temp\\rem\\rems.exe",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:powershell_execution",
+            "rule_name": "PowerShell Execution",
+            "engine": "process_tree",
+            "ttp": "T1059.001",
+            "tactic": "Execution",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            },
+            "severity": "high",
+            "description": "PowerShell spawned a child process or was spawned"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        },
+        {
+            "rule_id": "tree:msbuild_proxy_execution",
+            "rule_name": "MSBuild Proxy Execution",
+            "engine": "process_tree",
+            "ttp": "T1127",
+            "tactic": "Defense Evasion",
+            "confidence": 0.8,
+            "matched_indicators": [
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "matched_fields": {
+                "parent_image": "",
+                "image": "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            },
+            "severity": "high",
+            "description": "MSBuild executed, potentially for proxy execution"
+        }
+    ],
+    "ttp_summary": [
+        {
+            "ttp": "T1564.004",
+            "tactic": "Defense Evasion",
+            "rule_count": 1,
+            "max_confidence": 0.75,
+            "max_severity": "high",
+            "rules": [
+                "CAR-2020-08-001"
+            ]
+        },
+        {
+            "ttp": "T1071.004",
+            "tactic": "Command and Control",
+            "rule_count": 1,
+            "max_confidence": 0.75,
+            "max_severity": "high",
+            "rules": [
+                "CAR-2019-11-001"
+            ]
+        },
+        {
+            "ttp": "T1112",
+            "tactic": "Defense Evasion",
+            "rule_count": 1,
+            "max_confidence": 0.5,
+            "max_severity": "medium",
+            "rules": [
+                "CAR-2019-03-003"
+            ]
+        },
+        {
+            "ttp": "T1574.002",
+            "tactic": "Persistence",
+            "rule_count": 1,
+            "max_confidence": 0.5,
+            "max_severity": "medium",
+            "rules": [
+                "CAR-2020-11-003"
+            ]
+        },
+        {
+            "ttp": "T1547.001",
+            "tactic": "Persistence",
+            "rule_count": 1,
+            "max_confidence": 0.5,
+            "max_severity": "medium",
+            "rules": [
+                "sigma:registry_run_key"
+            ]
+        }
+    ],
+    "ttps_triggered": [
+        "T1071.004",
+        "T1112",
+        "T1547.001",
+        "T1564.004",
+        "T1574.002",
+        "T1059.001",
+        "T1127"
+    ],
+    "engines": {
+        "car": 4,
+        "sigma": 1,
+        "custom": 0
+    }
+}

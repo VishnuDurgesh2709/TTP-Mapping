@@ -1,0 +1,742 @@
+{
+    "sample_name": "grunt8",
+    "chain_id": "dynamic_graph_chain_01",
+    "chain_summary": "3-phase attack chain detected across 3 tactics. Chain confidence: 0.22. Threat Score: 45.2/100. Verdict: Suspicious Activity \u2014 Investigate. Confirmed TTPs: none.",
+    "kill_chain": [
+        {
+            "phase_id": "phase_5",
+            "tactic": "Persistence",
+            "tactics": [
+                "Persistence"
+            ],
+            "ttps": [
+                "T1574.002",
+                "T1547.001"
+            ],
+            "max_confidence": 0.193,
+            "phase": 5,
+            "phase_confidence": 0.193,
+            "indicators": [
+                "PersistenceRegistry",
+                "LdrLoadDll"
+            ],
+            "sequence_bonus": 0.0,
+            "techniques": [
+                {
+                    "ttp": "T1574.002",
+                    "technique_name": "DLL Side-Loading",
+                    "confidence": 0.193,
+                    "tier": "weak",
+                    "indicators": [
+                        "LdrLoadDll"
+                    ],
+                    "rules_fired": [
+                        "CAR-2020-11-003"
+                    ],
+                    "severity": "medium"
+                },
+                {
+                    "ttp": "T1547.001",
+                    "technique_name": "Registry Run Keys / Startup Folder",
+                    "confidence": 0.175,
+                    "tier": "weak",
+                    "indicators": [
+                        "PersistenceRegistry"
+                    ],
+                    "rules_fired": [
+                        "sigma:registry_run_key"
+                    ],
+                    "severity": "medium"
+                }
+            ]
+        },
+        {
+            "phase_id": "phase_7",
+            "tactic": "Defense Evasion",
+            "tactics": [
+                "Defense Evasion"
+            ],
+            "ttps": [
+                "T1112",
+                "T1564.004"
+            ],
+            "max_confidence": 0.253,
+            "phase": 7,
+            "phase_confidence": 0.253,
+            "indicators": [
+                "PersistenceRegistry",
+                "NtCreateFile",
+                "RegSetValueEx"
+            ],
+            "sequence_bonus": 0.0,
+            "techniques": [
+                {
+                    "ttp": "T1112",
+                    "technique_name": "Modify Registry",
+                    "confidence": 0.253,
+                    "tier": "weak",
+                    "indicators": [
+                        "PersistenceRegistry",
+                        "RegSetValueEx"
+                    ],
+                    "rules_fired": [
+                        "CAR-2019-03-003"
+                    ],
+                    "severity": "medium"
+                },
+                {
+                    "ttp": "T1564.004",
+                    "technique_name": "NTFS File Attributes",
+                    "confidence": 0.225,
+                    "tier": "weak",
+                    "indicators": [
+                        "NtCreateFile"
+                    ],
+                    "rules_fired": [
+                        "CAR-2020-08-001"
+                    ],
+                    "severity": "high"
+                }
+            ]
+        },
+        {
+            "phase_id": "phase_12",
+            "tactic": "Command and Control",
+            "tactics": [
+                "Command and Control"
+            ],
+            "ttps": [
+                "T1071.004"
+            ],
+            "max_confidence": 0.225,
+            "phase": 12,
+            "phase_confidence": 0.225,
+            "indicators": [
+                "DnsQuery"
+            ],
+            "sequence_bonus": 0.0,
+            "techniques": [
+                {
+                    "ttp": "T1071.004",
+                    "technique_name": "DNS",
+                    "confidence": 0.225,
+                    "tier": "weak",
+                    "indicators": [
+                        "DnsQuery"
+                    ],
+                    "rules_fired": [
+                        "CAR-2019-11-001"
+                    ],
+                    "severity": "high"
+                }
+            ]
+        }
+    ],
+    "transitions": [
+        {
+            "from_tactic": "Persistence",
+            "to_tactic": "Defense Evasion",
+            "from_phase": "phase_5",
+            "to_phase": "phase_7",
+            "transition_reason": "Kill-chain progression: Persistence stage (phase 5) enabled Defense Evasion (phase 7). Techniques T1574.002, T1547.001 created conditions for T1112, T1564.004."
+        },
+        {
+            "from_tactic": "Defense Evasion",
+            "to_tactic": "Command and Control",
+            "from_phase": "phase_7",
+            "to_phase": "phase_12",
+            "transition_reason": "Kill-chain progression: Defense Evasion stage (phase 7) enabled Command and Control (phase 12). Techniques T1112, T1564.004 created conditions for T1071.004."
+        }
+    ],
+    "chain_confidence": 0.224,
+    "threat_score": 45.2,
+    "ioc_pivots": [
+        "PersistenceRegistry"
+    ],
+    "rich_iocs": [
+        {
+            "type": "Behavior Indicator",
+            "value": "DnsQuery"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "NtCreateFile"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "PersistenceRegistry"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "RegSetValueEx"
+        },
+        {
+            "type": "Behavior Indicator",
+            "value": "LdrLoadDll"
+        }
+    ],
+    "timeline": [
+        {
+            "timestamp": "2026-06-17 08:12:34.503",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\sysmon64.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:12:34.575",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\sc.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:12:36.394",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\taskhostw.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:12:59.801",
+            "behavior": "RegSetValueEx",
+            "image": "C:\\Windows\\Explorer.EXE",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:13:02.628",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\wevtutil.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:20.970",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\wermgr.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:20.971",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:20.995",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Users\\SampleM\\AppData\\Local\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.180",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\taskhostw.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.180",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\sc.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.183",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\DeviceCensus.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.259",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\sc.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.331",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\wsqmcons.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.341",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\rundll32.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.342",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\UsoClient.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.467",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\MoUsoCoreWorker.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:14:21.775",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:16:41.781",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\smartscreen.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:16:41.852",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Users\\SampleM\\Desktop\\69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:16:42.023",
+            "behavior": "RegSetValueEx",
+            "image": "C:\\Windows\\system32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:16:45.780",
+            "behavior": "RegSetValueEx",
+            "image": "C:\\Users\\SampleM\\Desktop\\69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:16:45.919",
+            "behavior": "DnsQuery",
+            "image": "C:\\Users\\SampleM\\Desktop\\69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:17:36.603",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:17:36.897",
+            "behavior": "DnsQuery",
+            "image": "C:\\Users\\SampleM\\Desktop\\69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:17:36.903",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:17:37.241",
+            "behavior": "NtCreateFile",
+            "image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:17:53.682",
+            "behavior": "DnsQuery",
+            "image": "C:\\Users\\SampleM\\Desktop\\69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:17:59.779",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Users\\SampleM\\AppData\\Local\\Microsoft\\OneDrive\\19.043.0304.0013\\FileCoAuth.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:18:10.738",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\taskhostw.exe",
+            "pid": "",
+            "detail": ""
+        },
+        {
+            "timestamp": "2026-06-17 08:18:10.800",
+            "behavior": "LdrLoadDll",
+            "image": "C:\\Windows\\System32\\svchost.exe",
+            "pid": "",
+            "detail": ""
+        }
+    ],
+    "phase_count": 3,
+    "tactic_coverage": [
+        "Persistence",
+        "Defense Evasion",
+        "Command and Control"
+    ],
+    "mapped_ttps_count": 5,
+    "verdict": {
+        "label": "Suspicious Activity \u2014 Investigate",
+        "icon": "\ud83d\udfe1",
+        "risk_category": "Medium",
+        "confirmed_ttp_count": 0,
+        "tactic_count": 3
+    },
+    "all_scores": [
+        {
+            "ttp": "T1112",
+            "technique_name": "Modify Registry",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.253,
+            "confidence": 0.253,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (solid evidence): +0.10",
+                "Domain Evidence (host-centric): +0.08",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02"
+            ],
+            "analytic_confidence": 0.253,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-03-003"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry",
+                "RegSetValueEx"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1071.004",
+            "technique_name": "DNS",
+            "tactic": "Command and Control",
+            "final_confidence": 0.225,
+            "confidence": 0.225,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (network-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02"
+            ],
+            "analytic_confidence": 0.225,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-11-001"
+            ],
+            "matched_indicators": [
+                "DnsQuery"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1564.004",
+            "technique_name": "NTFS File Attributes",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.225,
+            "confidence": 0.225,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02"
+            ],
+            "analytic_confidence": 0.225,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-08-001"
+            ],
+            "matched_indicators": [
+                "NtCreateFile"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1574.002",
+            "technique_name": "DLL Side-Loading",
+            "tactic": "Persistence",
+            "final_confidence": 0.193,
+            "confidence": 0.193,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution']): -0.02"
+            ],
+            "analytic_confidence": 0.193,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-11-003"
+            ],
+            "matched_indicators": [
+                "LdrLoadDll"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1547.001",
+            "technique_name": "Registry Run Keys / Startup Folder",
+            "tactic": "Persistence",
+            "final_confidence": 0.175,
+            "confidence": 0.175,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.75): +0.14",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Penalty \u2014 prerequisite tactics not observed (['Execution']): -0.02"
+            ],
+            "analytic_confidence": 0.175,
+            "rule_count": 1,
+            "supporting_rules": [
+                "sigma:registry_run_key"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry"
+            ],
+            "max_severity": "medium"
+        }
+    ],
+    "process_tree_ascii": "\u2514\u2500\u2500 C:\\Windows\\sysmon64.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\sc.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Windows\\Explorer.EXE\n    \u2514\u2500\u2500 C:\\Users\\SampleM\\Desktop\\69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\wevtutil.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\wermgr.exe\n\u2514\u2500\u2500 C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\sc.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\sc.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\DeviceCensus.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\wsqmcons.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\UsoClient.exe\n\u2514\u2500\u2500 C:\\Users\\SampleM\\AppData\\Local\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\MoUsoCoreWorker.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\smartscreen.exe\n\u2514\u2500\u2500 C:\\Windows\\system32\\svchost.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n    \u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Users\\SampleM\\AppData\\Local\\Microsoft\\OneDrive\\19.043.0304.0013\\FileCoAuth.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\MoUsoCoreWorker.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\provtool.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\Speech_OneCore\\common\\SpeechModelDownload.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Windows\\servicing\\TrustedInstaller.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n    \u2514\u2500\u2500 C:\\Windows\\System32\\WinSAT.exe\n\u2514\u2500\u2500 C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.19041.2905_none_7dd39c4c7cb9dfa0\\TiWorker.exe\n    \u2514\u2500\u2500 C:\\Windows\\System32\\wermgr.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\consent.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\fodhelper.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\WinBioPlugIns\\FaceFodUninstaller.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n    \u251c\u2500\u2500 C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\ngentask.exe\n    \u2514\u2500\u2500 C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\ngentask.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\tzsync.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\SecureBootEncodeUEFI.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\lpremove.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\UsoClient.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\Defrag.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\sc.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\rundll32.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\dmclient.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\cleanmgr.exe\n    \u2514\u2500\u2500 C:\\Users\\SampleM\\AppData\\Local\\Temp\\B3D849BA-8950-4EEE-8468-D42BF8F17B9E\\DismHost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\DiskSnapshot.exe\n\u2514\u2500\u2500 C:\\Program Files\\Windows Defender\\MpCmdRun.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\dstokenclean.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\sdiagnhost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\Defrag.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\taskhostw.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\DeviceCensus.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Users\\SampleM\\AppData\\Local\\Microsoft\\OneDrive\\19.043.0304.0013\\FileCoAuth.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\svchost.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\LocationNotificationWindows.exe\n\u2514\u2500\u2500 C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\148.0.3967.83\\msedgewebview2.exe\n\u2514\u2500\u2500 C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe\n\u2514\u2500\u2500 C:\\Windows\\System32\\CompatTelRunner.exe\n\u2514\u2500\u2500 C:\\Windows\\servicing\\TrustedInstaller.exe\n\u2514\u2500\u2500 C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.19041.2905_none_7dd39c4c7cb9dfa0\\TiWorker.exe\n",
+    "graph_summary": [
+        {
+            "source": "proc:5468",
+            "relation": "created",
+            "target": "proc:4912"
+        },
+        {
+            "source": "proc:5468",
+            "relation": "created",
+            "target": "proc:7120"
+        },
+        {
+            "source": "proc:5468",
+            "relation": "created",
+            "target": "proc:5956"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:6940"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:1616"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:3500"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:4592"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:2704"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:1756"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:1736"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:5900"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:2252"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:7164"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:7096"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:6716"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:948"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:4120"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:4392"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:4276"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:3044"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:2840"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:4340"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:2076"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:840"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:6232"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:3372"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:4840"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:2348"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:2024"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:5332"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:6224"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:1776"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:1224"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:2320"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:1652"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:4036"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:6040"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:6400"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:4544"
+        },
+        {
+            "source": "proc:1332",
+            "relation": "created",
+            "target": "proc:6312"
+        }
+    ]
+}

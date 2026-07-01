@@ -1,0 +1,210 @@
+{
+    "sample_name": "cobalt strike",
+    "scores": [
+        {
+            "ttp": "T1112",
+            "technique_name": "Modify Registry",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.333,
+            "confidence": 0.333,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (solid evidence): +0.10",
+                "Domain Evidence (host-centric): +0.08",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.333,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-03-003"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry",
+                "RegSetValueEx"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1071.004",
+            "technique_name": "DNS",
+            "tactic": "Command and Control",
+            "final_confidence": 0.305,
+            "confidence": 0.305,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (network-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.305,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2019-11-001"
+            ],
+            "matched_indicators": [
+                "DnsQuery"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1564.004",
+            "technique_name": "NTFS File Attributes",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.305,
+            "confidence": 0.305,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.03",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.305,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-08-001"
+            ],
+            "matched_indicators": [
+                "NtCreateFile"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1574.002",
+            "technique_name": "DLL Side-Loading",
+            "tactic": "Persistence",
+            "final_confidence": 0.273,
+            "confidence": 0.273,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.85): +0.15",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.273,
+            "rule_count": 1,
+            "supporting_rules": [
+                "CAR-2020-11-003"
+            ],
+            "matched_indicators": [
+                "LdrLoadDll"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1547.001",
+            "technique_name": "Registry Run Keys / Startup Folder",
+            "tactic": "Persistence",
+            "final_confidence": 0.255,
+            "confidence": 0.255,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.75): +0.14",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Domain Evidence (host-centric): +0.08",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.255,
+            "rule_count": 1,
+            "supporting_rules": [
+                "sigma:registry_run_key"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry"
+            ],
+            "max_severity": "medium"
+        },
+        {
+            "ttp": "T1059.001",
+            "technique_name": "PowerShell",
+            "tactic": "Execution",
+            "final_confidence": 0.057,
+            "confidence": 0.057,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.50): +0.09",
+                "Indicator Quality (solid evidence): +0.10",
+                "Penalty \u2014 indicators unclassified (no host or network tag): -0.08",
+                "Severity Multiplier (high \u00d7 1.15): +0.01"
+            ],
+            "analytic_confidence": 0.057,
+            "rule_count": 1,
+            "supporting_rules": [
+                "tree:powershell_execution"
+            ],
+            "matched_indicators": [
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital--pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe",
+                "c:\\users\\administrator\\appdata\\local\\temp\\rem\\rems.exe->c:\\windows\\syswow64\\windowspowershell\\v1.0\\powershell.exe"
+            ],
+            "max_severity": "high"
+        },
+        {
+            "ttp": "T1127",
+            "technique_name": "Trusted Developer Utilities Proxy Execution",
+            "tactic": "Defense Evasion",
+            "final_confidence": 0.048,
+            "confidence": 0.048,
+            "tier": "weak",
+            "confidence_tier": "weak",
+            "confidence_explanation": [
+                "Rule Count (1 rule): +0.04",
+                "Penalty \u2014 single uncorroborated rule: -0.10",
+                "Analytic Quality (avg engine trust 0.50): +0.09",
+                "Indicator Quality (low significance evidence): +0.04",
+                "Penalty \u2014 indicators unclassified (no host or network tag): -0.08",
+                "Severity Multiplier (high \u00d7 1.15): -0.00",
+                "Sequence Context (prereqs confirmed: ['Execution']): +0.06"
+            ],
+            "analytic_confidence": 0.048,
+            "rule_count": 1,
+            "supporting_rules": [
+                "tree:msbuild_proxy_execution"
+            ],
+            "matched_indicators": [
+                "c:\\users\\admini~1\\appdata\\local\\temp\\documento_digital-pdf.scr->c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe",
+                "c:\\windows\\microsoft.net\\framework\\v4.0.30319\\msbuild.exe"
+            ],
+            "max_severity": "high"
+        }
+    ],
+    "summary": {
+        "confirmed": [],
+        "probable": [],
+        "possible": [],
+        "weak": [
+            "T1112",
+            "T1071.004",
+            "T1564.004",
+            "T1574.002",
+            "T1547.001",
+            "T1059.001",
+            "T1127"
+        ]
+    }
+}

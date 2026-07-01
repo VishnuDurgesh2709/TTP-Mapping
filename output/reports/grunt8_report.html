@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDR Investigation — grunt8</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+        .sidebar { position: fixed; top: 0; left: 0; width: 220px; height: 100vh; background: #161b22; border-right: 1px solid #30363d; padding: 24px 16px; overflow-y: auto; z-index: 100; }
+        .sidebar h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8b949e; margin-bottom: 12px; }
+        .sidebar a { display: block; padding: 6px 10px; color: #8b949e; text-decoration: none; font-size: 13px; border-radius: 6px; margin-bottom: 2px; transition: background 0.2s; }
+        .sidebar a:hover { background: #21262d; color: #c9d1d9; }
+        .main { margin-left: 220px; padding: 40px 48px; max-width: 1100px; }
+        h1 { font-size: 28px; font-weight: 700; color: #f0f6fc; margin-bottom: 16px; border-bottom: 2px solid #30363d; padding-bottom: 12px; }
+        h2 { font-size: 20px; font-weight: 600; color: #e6edf3; margin: 40px 0 16px; border-left: 4px solid #388bfd; padding-left: 12px; }
+        h3 { font-size: 16px; font-weight: 600; color: #cdd9e5; margin: 24px 0 10px; }
+        .score-badge { display: inline-block; background: #d69e2e; color: white; font-size: 24px; font-weight: 700; padding: 8px 24px; border-radius: 8px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        th, td { padding: 10px 14px; border: 1px solid #30363d; text-align: left; }
+        th { background: #21262d; color: #8b949e; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+        tr:nth-child(even) { background: #161b22; }
+        tr:hover { background: #21262d; }
+        code { background: #21262d; color: #79c0ff; padding: 2px 6px; border-radius: 4px; font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 0.88em; }
+        pre { background: #161b22; border: 1px solid #30363d; color: #e6edf3; padding: 20px; border-radius: 8px; overflow-x: auto; font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 13px; line-height: 1.5; margin: 16px 0; }
+        blockquote { border-left: 4px solid #388bfd; background: #161b22; padding: 12px 20px; border-radius: 0 6px 6px 0; margin: 16px 0; color: #79c0ff; font-style: italic; }
+        li { margin: 4px 0 4px 20px; }
+        ul { margin: 8px 0; }
+        p { margin: 8px 0; }
+        hr { border: 0; border-top: 1px solid #30363d; margin: 32px 0; }
+        strong { color: #e6edf3; }
+        .tier-confirmed { color: #f85149; font-weight: 700; }
+        .tier-probable  { color: #d29922; font-weight: 700; }
+        .tier-possible  { color: #3fb950; }
+        .tier-weak      { color: #8b949e; }
+    </style>
+</head>
+<body>
+<nav class="sidebar">
+    <h3>Sections</h3>
+    <a href="#summary">1. Executive Summary</a>
+    <a href="#verdict">2. Verdict</a>
+    <a href="#killchain-viz">3. Kill Chain</a>
+    <a href="#process-tree">4. Process Tree</a>
+    <a href="#timeline">5. Timeline</a>
+    <a href="#graph">6. Evidence Graph</a>
+    <a href="#phases">7. Phases</a>
+    <a href="#correlation">8. Correlation</a>
+    <a href="#rules">9. Rule Trace</a>
+    <a href="#tactics">10. Tactics</a>
+    <a href="#iocs">11. IOCs</a>
+</nav>
+<div class="main">
+<h1>Threat Investigation Report: <code>grunt8</code></h1>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td><strong>Generated</strong></td><td>2026-06-29 17:23:03</td></tr>
+<tr><td><strong>Threat Score</strong></td><td><strong>45.2 / 100</strong></td></tr>
+<tr><td><strong>Chain Confidence</strong></td><td>0.224</td></tr>
+<tr><td><strong>Risk Category</strong></td><td>🟡 <strong>Medium</strong></td></tr>
+<tr><td><strong>Verdict</strong></td><td>Suspicious Activity — Investigate</td></tr>
+<tr><td><strong>Tactics Detected</strong></td><td>3</td></tr>
+<tr><td><strong>Kill Chain Phases</strong></td><td>3</td></tr>
+</table>
+<hr>
+<h2 id="summary">1. Executive Summary</h2>
+<p>3-phase attack chain detected across 3 tactics. Chain confidence: 0.22. Threat Score: 45.2/100. Verdict: Suspicious Activity — Investigate. Confirmed TTPs: none.</p>
+<h2 id="verdict">2. Investigation Verdict</h2>
+<table>
+<tr><td>Property</td><td>Value</td></tr>
+<tr><td><strong>Verdict</strong></td><td>🟡 Suspicious Activity — Investigate</td></tr>
+<tr><td><strong>Risk Category</strong></td><td>Medium</td></tr>
+<tr><td><strong>Threat Score</strong></td><td><strong>45.2 / 100</strong></td></tr>
+<tr><th><strong>Confirmed TTPs</strong></th><th>0</th></tr>
+<tr><td><strong>Tactic Coverage</strong></td><td>3 phase(s)</td></tr>
+<tr><td><strong>Chain Confidence</strong></td><td>0.224</td></tr>
+</table>
+<h2 id="killchain-viz">3. Kill Chain Visualization</h2>
+<pre>
+  [1] Persistence               (conf=0.19)  →  T1574.002, T1547.001
+       ↓  Kill-chain progression: Persistence stage (phase 5) enabled Defense Evasion (pha
+  [2] Defense Evasion           (conf=0.25)  →  T1112, T1564.004
+       ↓  Kill-chain progression: Defense Evasion stage (phase 7) enabled Command and Cont
+  [3] Command and Control       (conf=0.23)  →  T1071.004
+</pre>
+<h2 id="process-tree">4. Process Tree Execution</h2>
+<pre>
+└── C:\Windows\sysmon64.exe
+└── C:\Windows\System32\sc.exe
+└── C:\Windows\System32\taskhostw.exe
+└── C:\Windows\Explorer.EXE
+    └── C:\Users\SampleM\Desktop\69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe
+└── C:\Windows\System32\wevtutil.exe
+└── C:\Windows\System32\wermgr.exe
+└── C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe
+    └── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe
+└── C:\Windows\System32\taskhostw.exe
+└── C:\Windows\System32\sc.exe
+└── C:\Windows\System32\sc.exe
+└── C:\Windows\System32\DeviceCensus.exe
+└── C:\Windows\System32\wsqmcons.exe
+└── C:\Windows\System32\rundll32.exe
+└── C:\Windows\System32\UsoClient.exe
+└── C:\Users\SampleM\AppData\Local\Microsoft\OneDrive\OneDriveStandaloneUpdater.exe
+└── C:\Windows\System32\MoUsoCoreWorker.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\smartscreen.exe
+└── C:\Windows\system32\svchost.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+    └── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+    └── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Users\SampleM\AppData\Local\Microsoft\OneDrive\19.043.0304.0013\FileCoAuth.exe
+└── C:\Windows\System32\taskhostw.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\MoUsoCoreWorker.exe
+└── C:\Windows\System32\provtool.exe
+└── C:\Windows\System32\taskhostw.exe
+└── C:\Windows\System32\Speech_OneCore\common\SpeechModelDownload.exe
+└── C:\Windows\System32\taskhostw.exe
+└── C:\Windows\servicing\TrustedInstaller.exe
+└── C:\Windows\System32\rundll32.exe
+    └── C:\Windows\System32\WinSAT.exe
+└── C:\Windows\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.19041.2905_none_7dd39c4c7cb9dfa0\TiWorker.exe
+    └── C:\Windows\System32\wermgr.exe
+└── C:\Windows\System32\consent.exe
+└── C:\Windows\System32\fodhelper.exe
+└── C:\Windows\System32\WinBioPlugIns\FaceFodUninstaller.exe
+└── C:\Windows\System32\taskhostw.exe
+    ├── C:\Windows\Microsoft.NET\Framework\v4.0.30319\ngentask.exe
+    └── C:\Windows\Microsoft.NET\Framework64\v4.0.30319\ngentask.exe
+└── C:\Windows\System32\rundll32.exe
+└── C:\Windows\System32\tzsync.exe
+└── C:\Windows\System32\SecureBootEncodeUEFI.exe
+└── C:\Windows\System32\taskhostw.exe
+└── C:\Windows\System32\rundll32.exe
+└── C:\Windows\System32\lpremove.exe
+└── C:\Windows\System32\UsoClient.exe
+└── C:\Windows\System32\rundll32.exe
+└── C:\Windows\System32\taskhostw.exe
+└── C:\Windows\System32\Defrag.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Windows\System32\sc.exe
+└── C:\Windows\System32\rundll32.exe
+└── C:\Windows\System32\dmclient.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Windows\System32\cleanmgr.exe
+    └── C:\Users\SampleM\AppData\Local\Temp\B3D849BA-8950-4EEE-8468-D42BF8F17B9E\DismHost.exe
+└── C:\Windows\System32\DiskSnapshot.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Windows\System32\dstokenclean.exe
+└── C:\Windows\System32\sdiagnhost.exe
+└── C:\Windows\System32\Defrag.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\taskhostw.exe
+└── C:\Windows\System32\DeviceCensus.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Users\SampleM\AppData\Local\Microsoft\OneDrive\19.043.0304.0013\FileCoAuth.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\LocationNotificationWindows.exe
+└── C:\Program Files (x86)\Microsoft\EdgeWebView\Application\148.0.3967.83\msedgewebview2.exe
+└── C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe
+└── C:\Windows\System32\CompatTelRunner.exe
+└── C:\Windows\servicing\TrustedInstaller.exe
+└── C:\Windows\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.19041.2905_none_7dd39c4c7cb9dfa0\TiWorker.exe
+
+</pre>
+<h2 id="timeline">5. Attack Timeline</h2>
+<table>
+<tr><th>Timestamp</th><th>Behavior</th><th>Process</th><th>Detail</th></tr>
+<tr><td><code>2026-06-17 08:12:34</code></td><td><strong>LdrLoadDll</strong></td><td><code>sysmon64.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:12:34</code></td><td><strong>LdrLoadDll</strong></td><td><code>sc.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:12:36</code></td><td><strong>LdrLoadDll</strong></td><td><code>taskhostw.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:12:59</code></td><td><strong>RegSetValueEx</strong></td><td><code>Explorer.EXE</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:13:02</code></td><td><strong>LdrLoadDll</strong></td><td><code>wevtutil.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:20</code></td><td><strong>LdrLoadDll</strong></td><td><code>wermgr.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:20</code></td><td><strong>LdrLoadDll</strong></td><td><code>MicrosoftEdgeUpdate.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:20</code></td><td><strong>LdrLoadDll</strong></td><td><code>OneDriveStandaloneUpdater.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>taskhostw.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>sc.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>DeviceCensus.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>sc.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>wsqmcons.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>rundll32.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>UsoClient.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>MoUsoCoreWorker.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:14:21</code></td><td><strong>LdrLoadDll</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:16:41</code></td><td><strong>LdrLoadDll</strong></td><td><code>smartscreen.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:16:41</code></td><td><strong>LdrLoadDll</strong></td><td><code>69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:16:42</code></td><td><strong>RegSetValueEx</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:16:45</code></td><td><strong>RegSetValueEx</strong></td><td><code>69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:16:45</code></td><td><strong>DnsQuery</strong></td><td><code>69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:17:36</code></td><td><strong>LdrLoadDll</strong></td><td><code>MpCmdRun.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:17:36</code></td><td><strong>DnsQuery</strong></td><td><code>69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:17:36</code></td><td><strong>LdrLoadDll</strong></td><td><code>MpCmdRun.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:17:37</code></td><td><strong>NtCreateFile</strong></td><td><code>MpCmdRun.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:17:53</code></td><td><strong>DnsQuery</strong></td><td><code>69609e89b04d8d27dc47bda2971376cfd760abb40ffe325f00d0cf3303be8906.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:17:59</code></td><td><strong>LdrLoadDll</strong></td><td><code>FileCoAuth.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:18:10</code></td><td><strong>LdrLoadDll</strong></td><td><code>taskhostw.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 08:18:10</code></td><td><strong>LdrLoadDll</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+</table>
+<h2 id="graph">6. Evidence Graph Summary</h2>
+<table>
+<tr><th>Source Node</th><th>Relation</th><th>Target Node</th></tr>
+<tr><td><code>proc:5468</code></td><td><strong>created</strong></td><td><code>proc:4912</code></td></tr>
+<tr><td><code>proc:5468</code></td><td><strong>created</strong></td><td><code>proc:7120</code></td></tr>
+<tr><td><code>proc:5468</code></td><td><strong>created</strong></td><td><code>proc:5956</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:6940</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:1616</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:3500</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:4592</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:2704</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:1756</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:1736</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:5900</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:2252</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:7164</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:7096</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:6716</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:948</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:4120</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:4392</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:4276</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:3044</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:2840</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:4340</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:2076</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:840</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:6232</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:3372</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:4840</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:2348</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:2024</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:5332</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:6224</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:1776</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:1224</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:2320</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:1652</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:4036</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:6040</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:6400</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:4544</code></td></tr>
+<tr><td><code>proc:1332</code></td><td><strong>created</strong></td><td><code>proc:6312</code></td></tr>
+</table>
+<blockquote>Total graph edges: 40</blockquote>
+<h2 id="phases">7. Kill Chain Phases — Detailed</h2>
+<h3>Phase 1: Persistence</h3>
+<table>
+<tr><th>TTP</th><th>Technique</th><th>Confidence</th><th>Tier</th><th>Severity</th><th>Rules</th><th>Indicators</th></tr>
+<tr><td><strong>T1574.002</strong></td><td>DLL Side-Loading</td><td>0.193</td><td>⚪ weak</td><td>🟡 medium</td><td><code>CAR-2020-11-003</code></td><td><code>LdrLoadDll</code></td></tr>
+<tr><td><strong>T1547.001</strong></td><td>Registry Run Keys / Startup Folder</td><td>0.175</td><td>⚪ weak</td><td>🟡 medium</td><td><code>sigma:registry_run_key</code></td><td><code>PersistenceRegistry</code></td></tr>
+</table>
+<blockquote><strong>→ Transition:</strong> Kill-chain progression: Persistence stage (phase 5) enabled Defense Evasion (phase 7). Techniques T1574.002, T1547.001 created conditions for T1112, T1564.004.</blockquote>
+<h3>Phase 2: Defense Evasion</h3>
+<table>
+<tr><th>TTP</th><th>Technique</th><th>Confidence</th><th>Tier</th><th>Severity</th><th>Rules</th><th>Indicators</th></tr>
+<tr><td><strong>T1112</strong></td><td>Modify Registry</td><td>0.253</td><td>⚪ weak</td><td>🟡 medium</td><td><code>CAR-2019-03-003</code></td><td><code>PersistenceRegistry, RegSetValueEx</code></td></tr>
+<tr><td><strong>T1564.004</strong></td><td>NTFS File Attributes</td><td>0.225</td><td>⚪ weak</td><td>🟠 high</td><td><code>CAR-2020-08-001</code></td><td><code>NtCreateFile</code></td></tr>
+</table>
+<blockquote><strong>→ Transition:</strong> Kill-chain progression: Defense Evasion stage (phase 7) enabled Command and Control (phase 12). Techniques T1112, T1564.004 created conditions for T1071.004.</blockquote>
+<h3>Phase 3: Command and Control</h3>
+<table>
+<tr><th>TTP</th><th>Technique</th><th>Confidence</th><th>Tier</th><th>Severity</th><th>Rules</th><th>Indicators</th></tr>
+<tr><td><strong>T1071.004</strong></td><td>DNS</td><td>0.225</td><td>⚪ weak</td><td>🟠 high</td><td><code>CAR-2019-11-001</code></td><td><code>DnsQuery</code></td></tr>
+</table>
+<h2 id="correlation">8. Evidence Correlation & Confidence Explanation</h2>
+<h3>T1112 — Modify Registry (Defense Evasion)</h3>
+<p><strong>Confidence:</strong> <code>0.253</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>PersistenceRegistry</code>, <code>RegSetValueEx</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.85): +0.15</li>
+<li>Indicator Quality (solid evidence): +0.10</li>
+<li>Domain Evidence (host-centric): +0.08</li>
+<li>Penalty — prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02</li>
+<h3>T1071.004 — DNS (Command and Control)</h3>
+<p><strong>Confidence:</strong> <code>0.225</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>DnsQuery</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.85): +0.15</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Domain Evidence (network-centric): +0.08</li>
+<li>Severity Multiplier (high × 1.15): +0.03</li>
+<li>Penalty — prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02</li>
+<h3>T1564.004 — NTFS File Attributes (Defense Evasion)</h3>
+<p><strong>Confidence:</strong> <code>0.225</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>NtCreateFile</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.85): +0.15</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Domain Evidence (host-centric): +0.08</li>
+<li>Severity Multiplier (high × 1.15): +0.03</li>
+<li>Penalty — prerequisite tactics not observed (['Execution', 'Initial Access']): -0.02</li>
+<h3>T1574.002 — DLL Side-Loading (Persistence)</h3>
+<p><strong>Confidence:</strong> <code>0.193</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>LdrLoadDll</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.85): +0.15</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Domain Evidence (host-centric): +0.08</li>
+<li>Penalty — prerequisite tactics not observed (['Execution']): -0.02</li>
+<h3>T1547.001 — Registry Run Keys / Startup Folder (Persistence)</h3>
+<p><strong>Confidence:</strong> <code>0.175</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>PersistenceRegistry</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.75): +0.14</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Domain Evidence (host-centric): +0.08</li>
+<li>Penalty — prerequisite tactics not observed (['Execution']): -0.02</li>
+<h2 id="rules">9. Rule Trace</h2>
+<table>
+<tr><th>Engine</th><th>Rule ID</th><th>Technique</th></tr>
+<tr><td><code>CAR</code></td><td><code>CAR-2019-11-001</code></td><td>DNS</td></tr>
+<tr><td><code>CAR</code></td><td><code>CAR-2020-08-001</code></td><td>NTFS File Attributes</td></tr>
+<tr><td><code>CAR</code></td><td><code>CAR-2019-03-003</code></td><td>Modify Registry</td></tr>
+<tr><td><code>SIGMA</code></td><td><code>sigma:registry_run_key</code></td><td>Registry Run Keys / Startup Folder</td></tr>
+<tr><td><code>CAR</code></td><td><code>CAR-2020-11-003</code></td><td>DLL Side-Loading</td></tr>
+</table>
+<h2 id="tactics">10. ATT&CK Tactics Summary</h2>
+<table>
+<tr><th>#</th><th>Tactic</th><th>Kill-Chain Phase</th></tr>
+<tr><td>5</td><td><strong>Persistence</strong></td><td>Phase 5</td></tr>
+<tr><td>7</td><td><strong>Defense Evasion</strong></td><td>Phase 7</td></tr>
+<tr><td>12</td><td><strong>Command and Control</strong></td><td>Phase 12</td></tr>
+</table>
+<h2 id="iocs">11. Indicators of Compromise (IOC Table)</h2>
+<table>
+<tr><th>Type</th><th>Value</th></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>DnsQuery</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>NtCreateFile</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>PersistenceRegistry</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>RegSetValueEx</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>LdrLoadDll</code></td></tr>
+</table>
+<hr>
+<h2>Appendix</h2>
+<li><strong>Sample:</strong> <code>grunt8</code></li>
+<li><strong>Threat Score:</strong> 45.2 / 100</li>
+<li><strong>Verdict:</strong> 🟡 Suspicious Activity — Investigate</li>
+</div>
+</body>
+</html>

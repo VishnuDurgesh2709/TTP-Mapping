@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDR Investigation — cobalt strike</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+        .sidebar { position: fixed; top: 0; left: 0; width: 220px; height: 100vh; background: #161b22; border-right: 1px solid #30363d; padding: 24px 16px; overflow-y: auto; z-index: 100; }
+        .sidebar h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8b949e; margin-bottom: 12px; }
+        .sidebar a { display: block; padding: 6px 10px; color: #8b949e; text-decoration: none; font-size: 13px; border-radius: 6px; margin-bottom: 2px; transition: background 0.2s; }
+        .sidebar a:hover { background: #21262d; color: #c9d1d9; }
+        .main { margin-left: 220px; padding: 40px 48px; max-width: 1100px; }
+        h1 { font-size: 28px; font-weight: 700; color: #f0f6fc; margin-bottom: 16px; border-bottom: 2px solid #30363d; padding-bottom: 12px; }
+        h2 { font-size: 20px; font-weight: 600; color: #e6edf3; margin: 40px 0 16px; border-left: 4px solid #388bfd; padding-left: 12px; }
+        h3 { font-size: 16px; font-weight: 600; color: #cdd9e5; margin: 24px 0 10px; }
+        .score-badge { display: inline-block; background: #dd6b20; color: white; font-size: 24px; font-weight: 700; padding: 8px 24px; border-radius: 8px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        th, td { padding: 10px 14px; border: 1px solid #30363d; text-align: left; }
+        th { background: #21262d; color: #8b949e; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+        tr:nth-child(even) { background: #161b22; }
+        tr:hover { background: #21262d; }
+        code { background: #21262d; color: #79c0ff; padding: 2px 6px; border-radius: 4px; font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 0.88em; }
+        pre { background: #161b22; border: 1px solid #30363d; color: #e6edf3; padding: 20px; border-radius: 8px; overflow-x: auto; font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 13px; line-height: 1.5; margin: 16px 0; }
+        blockquote { border-left: 4px solid #388bfd; background: #161b22; padding: 12px 20px; border-radius: 0 6px 6px 0; margin: 16px 0; color: #79c0ff; font-style: italic; }
+        li { margin: 4px 0 4px 20px; }
+        ul { margin: 8px 0; }
+        p { margin: 8px 0; }
+        hr { border: 0; border-top: 1px solid #30363d; margin: 32px 0; }
+        strong { color: #e6edf3; }
+        .tier-confirmed { color: #f85149; font-weight: 700; }
+        .tier-probable  { color: #d29922; font-weight: 700; }
+        .tier-possible  { color: #3fb950; }
+        .tier-weak      { color: #8b949e; }
+    </style>
+</head>
+<body>
+<nav class="sidebar">
+    <h3>Sections</h3>
+    <a href="#summary">1. Executive Summary</a>
+    <a href="#verdict">2. Verdict</a>
+    <a href="#killchain-viz">3. Kill Chain</a>
+    <a href="#process-tree">4. Process Tree</a>
+    <a href="#timeline">5. Timeline</a>
+    <a href="#graph">6. Evidence Graph</a>
+    <a href="#phases">7. Phases</a>
+    <a href="#correlation">8. Correlation</a>
+    <a href="#rules">9. Rule Trace</a>
+    <a href="#tactics">10. Tactics</a>
+    <a href="#iocs">11. IOCs</a>
+</nav>
+<div class="main">
+<h1>Threat Investigation Report: <code>cobalt strike</code></h1>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td><strong>Generated</strong></td><td>2026-06-29 17:23:03</td></tr>
+<tr><td><strong>Threat Score</strong></td><td><strong>60.2 / 100</strong></td></tr>
+<tr><td><strong>Chain Confidence</strong></td><td>0.279</td></tr>
+<tr><td><strong>Risk Category</strong></td><td>🟠 <strong>High</strong></td></tr>
+<tr><td><strong>Verdict</strong></td><td>Likely Malware / RAT</td></tr>
+<tr><td><strong>Tactics Detected</strong></td><td>4</td></tr>
+<tr><td><strong>Kill Chain Phases</strong></td><td>4</td></tr>
+</table>
+<hr>
+<h2 id="summary">1. Executive Summary</h2>
+<p>4-phase attack chain detected across 4 tactics. Chain confidence: 0.28. Threat Score: 60.2/100. Verdict: Likely Malware / RAT. Confirmed TTPs: none.</p>
+<h2 id="verdict">2. Investigation Verdict</h2>
+<table>
+<tr><td>Property</td><td>Value</td></tr>
+<tr><td><strong>Verdict</strong></td><td>🟠 Likely Malware / RAT</td></tr>
+<tr><td><strong>Risk Category</strong></td><td>High</td></tr>
+<tr><td><strong>Threat Score</strong></td><td><strong>60.2 / 100</strong></td></tr>
+<tr><th><strong>Confirmed TTPs</strong></th><th>0</th></tr>
+<tr><td><strong>Tactic Coverage</strong></td><td>4 phase(s)</td></tr>
+<tr><td><strong>Chain Confidence</strong></td><td>0.279</td></tr>
+</table>
+<h2 id="killchain-viz">3. Kill Chain Visualization</h2>
+<pre>
+  [1] Execution                 (conf=0.06)  →  T1059.001
+       ↓  Kill-chain progression: Execution stage (phase 4) enabled Persistence (phase 5).
+  [2] Persistence               (conf=0.32)  →  T1574.002, T1547.001
+       ↓  Kill-chain progression: Persistence stage (phase 5) enabled Defense Evasion (pha
+  [3] Defense Evasion           (conf=0.38)  →  T1112, T1564.004, T1127
+       ↓  Kill-chain progression: Defense Evasion stage (phase 7) enabled Command and Cont
+  [4] Command and Control       (conf=0.35)  →  T1071.004
+</pre>
+<h2 id="process-tree">4. Process Tree Execution</h2>
+<pre>
+└── C:\Windows\System32\svchost.exe
+└── C:\Users\Administrator\Desktop\068af8016c36fce5cf1e1a4722c1dc0d6e02cb6ed58b61c2ba99a54d294cc274.exe
+    └── C:\Users\Administrator\AppData\Roaming\winapp\057ae7005b25ebd4be0d0a3611b0cb0c5d01ba5dc47a50b1aa88a43c183bb163.exe
+        └── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\system32\svchost.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\servicing\TrustedInstaller.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+    ├── C:\Windows\System32\svchost.exe
+    └── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Windows\sysmon64.exe
+└── C:\Windows\System32\sc.exe
+└── C:\Windows\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.14393.693_none_42ff55c9655f38bf\TiWorker.exe
+└── C:\Windows\system32\taskhostw.exe
+└── C:\Program Files\Windows Defender\MpUXSrv.exe
+└── C:\Windows\System32\sdiagnhost.exe
+    ├── C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+    └── C:\Windows\Microsoft.NET\Framework\v4.0.30319\InstallUtil.exe
+└── C:\Windows\Microsoft.NET\Framework\v4.0.30319\ngentask.exe
+└── C:\Windows\Microsoft.NET\Framework64\v4.0.30319\ngentask.exe
+└── C:\Program Files\Windows Defender\MsMpEng.exe
+    ├── C:\Program Files\Windows Defender\MpCmdRun.exe
+    ├── C:\Program Files\Windows Defender\MpCmdRun.exe
+    ├── C:\Program Files\Windows Defender\MpCmdRun.exe
+    ├── C:\Program Files\Windows Defender\MpCmdRun.exe
+    ├── C:\Program Files\Windows Defender\MpCmdRun.exe
+    └── C:\Program Files\Windows Defender\MpCmdRun.exe
+└── C:\Windows\system32\services.exe
+    ├── C:\Windows\System32\VSSVC.exe
+    └── C:\Windows\servicing\TrustedInstaller.exe
+└── C:\Windows\System32\CompatTelRunner.exe
+└── C:\Windows\system32\cleanmgr.exe
+    └── C:\Users\ADMINI~1\AppData\Local\Temp\D3499AFE-EFD0-4009-9D34-37816FE14B74\DismHost.exe
+└── C:\Program Files\7-Zip\7zFM.exe
+└── C:\Program Files\7-Zip\7zG.exe
+└── C:\Windows\System32\rundll32.exe
+└── C:\Users\Administrator\Desktop\ProcessMonitorPortable\ProcessMonitorPortable.exe
+└── C:\Windows\System32\svchost.exe
+└── C:\Users\Administrator\Desktop\ProcessMonitorPortable\ProcessMonitorPortable.exe
+    └── C:\Users\Administrator\Desktop\ProcessMonitorPortable\App\ProcessMonitor\Procmon64.exe
+└── C:\Users\Administrator\Desktop\5c40b6c237da3b27e96a16f12ecdd659371a438b1fc2f1d998bf131858f4908a.exe
+    └── C:\Windows\SysWOW64\cmd.exe
+        └── C:\Users\Administrator\Desktop\Documento_digital.scr
+            └── C:\Users\Administrator\Desktop\Documento_digital-pdf.exe
+                ├── C:\Users\ADMINI~1\AppData\Local\Temp\Documento_digital-pdf.scr
+                │   ├── C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+                │   └── C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe
+                ├── C:\Users\ADMINI~1\AppData\Local\Temp\Documento_digital--pdf.scr
+                │   ├── C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+                │   ├── C:\Users\ADMINI~1\AppData\Local\Temp\Documento_digital--pdf.scr
+                │   └── C:\Users\ADMINI~1\AppData\Local\Temp\Documento_digital--pdf.scr
+                │       └── C:\Users\Administrator\AppData\Local\Temp\Rem\rems.exe
+                │           └── C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+                └── C:\Users\ADMINI~1\AppData\Local\Temp\Documento_digital---pdf.scr
+                    └── C:\Program Files\Internet Explorer\iexplore.exe
+                        ├── C:\Program Files (x86)\Internet Explorer\iexplore.exe
+                        ├── C:\Windows\System32\rundll32.exe
+                        ├── C:\Windows\System32\rundll32.exe
+                        └── C:\Windows\System32\rundll32.exe
+
+</pre>
+<h2 id="timeline">5. Attack Timeline</h2>
+<table>
+<tr><th>Timestamp</th><th>Behavior</th><th>Process</th><th>Detail</th></tr>
+<tr><td><code>2026-06-17 09:43:27</code></td><td><strong>DnsQuery</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:44:06</code></td><td><strong>LdrLoadDll</strong></td><td><code>068af8016c36fce5cf1e1a4722c1dc0d6e02cb6ed58b61c2ba99a54d294cc274.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:44:06</code></td><td><strong>RegSetValueEx</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:44:38</code></td><td><strong>NtCreateFile</strong></td><td><code>068af8016c36fce5cf1e1a4722c1dc0d6e02cb6ed58b61c2ba99a54d294cc274.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:44:43</code></td><td><strong>LdrLoadDll</strong></td><td><code>057ae7005b25ebd4be0d0a3611b0cb0c5d01ba5dc47a50b1aa88a43c183bb163.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:45:14</code></td><td><strong>LdrLoadDll</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:45:14</code></td><td><strong>NtCreateFile</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:45:15</code></td><td><strong>LdrLoadDll</strong></td><td><code>MpCmdRun.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:45:16</code></td><td><strong>RegSetValueEx</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:45:28</code></td><td><strong>LdrLoadDll</strong></td><td><code>MpCmdRun.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:46:45</code></td><td><strong>LdrLoadDll</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:46:45</code></td><td><strong>DnsQuery</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:48:16</code></td><td><strong>LdrLoadDll</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:49:36</code></td><td><strong>LdrLoadDll</strong></td><td><code>TrustedInstaller.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:49:36</code></td><td><strong>LdrLoadDll</strong></td><td><code>TiWorker.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:51:16</code></td><td><strong>LdrLoadDll</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:58:19</code></td><td><strong>LdrLoadDll</strong></td><td><code>MpCmdRun.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:58:19</code></td><td><strong>NtCreateFile</strong></td><td><code>MpCmdRun.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 09:59:09</code></td><td><strong>DnsQuery</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-17 10:00:16</code></td><td><strong>LdrLoadDll</strong></td><td><code>svchost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:03</code></td><td><strong>LdrLoadDll</strong></td><td><code>VSSVC.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:03</code></td><td><strong>LdrLoadDll</strong></td><td><code>sysmon64.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:03</code></td><td><strong>LdrLoadDll</strong></td><td><code>sc.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:22</code></td><td><strong>LdrLoadDll</strong></td><td><code>TrustedInstaller.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:22</code></td><td><strong>LdrLoadDll</strong></td><td><code>TiWorker.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:23</code></td><td><strong>NtCreateFile</strong></td><td><code>taskhostw.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:24</code></td><td><strong>LdrLoadDll</strong></td><td><code>MpUXSrv.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:24</code></td><td><strong>NtCreateFile</strong></td><td><code>taskhostw.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:24</code></td><td><strong>LdrLoadDll</strong></td><td><code>sdiagnhost.exe</code></td><td>``</td></tr>
+<tr><td><code>2026-06-23 09:41:24</code></td><td><strong>LdrLoadDll</strong></td><td><code>ngentask.exe</code></td><td>``</td></tr>
+</table>
+<h2 id="graph">6. Evidence Graph Summary</h2>
+<table>
+<tr><th>Source Node</th><th>Relation</th><th>Target Node</th></tr>
+<tr><td><code>proc:1064</code></td><td><strong>connected</strong></td><td><code>efault-First-Site-Name._sites.dc._msdcs.APT.LOCAL.</code></td></tr>
+<tr><td><code>proc:1064</code></td><td><strong>connected</strong></td><td><code>net:icanhazip.com</code></td></tr>
+<tr><td><code>proc:1064</code></td><td><strong>connected</strong></td><td><code>net:DC01.CHILD.APT.LOCAL</code></td></tr>
+<tr><td><code>proc:2148</code></td><td><strong>created_or_modified</strong></td><td><code>0d0a3611b0cb0c5d01ba5dc47a50b1aa88a43c183bb163.exe</code></td></tr>
+<tr><td><code>proc:2148</code></td><td><strong>created</strong></td><td><code>proc:4784</code></td></tr>
+<tr><td><code>proc:4052</code></td><td><strong>created</strong></td><td><code>proc:2148</code></td></tr>
+<tr><td><code>proc:432</code></td><td><strong>modified</strong></td><td><code>1e1a4722c1dc0d6e02cb6ed58b61c2ba99a54d294cc274.exe</code></td></tr>
+<tr><td><code>proc:4784</code></td><td><strong>created</strong></td><td><code>proc:4528</code></td></tr>
+<tr><td><code>proc:392</code></td><td><strong>created_or_modified</strong></td><td><code>file:C:\Windows\System32\Tasks\services update</code></td></tr>
+<tr><td><code>proc:1180</code></td><td><strong>created</strong></td><td><code>proc:2656</code></td></tr>
+<tr><td><code>proc:1180</code></td><td><strong>created</strong></td><td><code>proc:2440</code></td></tr>
+<tr><td><code>proc:1180</code></td><td><strong>created</strong></td><td><code>proc:1172</code></td></tr>
+<tr><td><code>proc:1180</code></td><td><strong>created</strong></td><td><code>proc:5020</code></td></tr>
+<tr><td><code>proc:2660</code></td><td><strong>connected</strong></td><td><code>net:icanhazip.com</code></td></tr>
+<tr><td><code>proc:4884</code></td><td><strong>created</strong></td><td><code>proc:2660</code></td></tr>
+<tr><td><code>proc:1172</code></td><td><strong>created</strong></td><td><code>proc:3992</code></td></tr>
+<tr><td><code>proc:1172</code></td><td><strong>created</strong></td><td><code>proc:3728</code></td></tr>
+<tr><td><code>proc:668</code></td><td><strong>created</strong></td><td><code>proc:5044</code></td></tr>
+<tr><td><code>proc:884</code></td><td><strong>created</strong></td><td><code>proc:2148</code></td></tr>
+<tr><td><code>proc:4888</code></td><td><strong>created</strong></td><td><code>proc:3096</code></td></tr>
+<tr><td><code>proc:388</code></td><td><strong>created</strong></td><td><code>proc:4140</code></td></tr>
+<tr><td><code>proc:4752</code></td><td><strong>created</strong></td><td><code>proc:3428</code></td></tr>
+<tr><td><code>proc:3728</code></td><td><strong>created_or_modified</strong></td><td><code>IC~2\NETWOR~1\AppData\Local\Temp\mpam-20009ac6.exe</code></td></tr>
+<tr><td><code>proc:3728</code></td><td><strong>created_or_modified</strong></td><td><code>IC~2\NETWOR~1\AppData\Local\Temp\mpam-693debde.exe</code></td></tr>
+<tr><td><code>proc:4904</code></td><td><strong>created</strong></td><td><code>proc:4244</code></td></tr>
+<tr><td><code>proc:644</code></td><td><strong>created</strong></td><td><code>proc:4308</code></td></tr>
+<tr><td><code>proc:644</code></td><td><strong>created</strong></td><td><code>proc:4288</code></td></tr>
+<tr><td><code>proc:644</code></td><td><strong>modified</strong></td><td><code>\System\CurrentControlSet\Services\WinDefend\Start</code></td></tr>
+<tr><td><code>proc:644</code></td><td><strong>configured</strong></td><td><code>svc:Start</code></td></tr>
+<tr><td><code>proc:664</code></td><td><strong>created</strong></td><td><code>proc:4584</code></td></tr>
+<tr><td><code>proc:664</code></td><td><strong>created</strong></td><td><code>proc:4496</code></td></tr>
+<tr><td><code>proc:864</code></td><td><strong>created</strong></td><td><code>proc:4776</code></td></tr>
+<tr><td><code>proc:864</code></td><td><strong>created</strong></td><td><code>proc:4544</code></td></tr>
+<tr><td><code>proc:864</code></td><td><strong>created</strong></td><td><code>proc:5212</code></td></tr>
+<tr><td><code>proc:864</code></td><td><strong>created</strong></td><td><code>proc:5376</code></td></tr>
+<tr><td><code>proc:4796</code></td><td><strong>created_or_modified</strong></td><td><code>120d79c-48a4-44d0-b9de-fd42db81f54d\CL_Utility.ps1</code></td></tr>
+<tr><td><code>proc:4796</code></td><td><strong>created_or_modified</strong></td><td><code>20d79c-48a4-44d0-b9de-fd42db81f54d\DiagPackage.dll</code></td></tr>
+<tr><td><code>proc:4796</code></td><td><strong>created_or_modified</strong></td><td><code>d0-b9de-fd42db81f54d\RS_AdminDiagnosticHistory.ps1</code></td></tr>
+<tr><td><code>proc:4796</code></td><td><strong>created_or_modified</strong></td><td><code>48a4-44d0-b9de-fd42db81f54d\RS_MachineWERQueue.ps1</code></td></tr>
+<tr><td><code>proc:4796</code></td><td><strong>created_or_modified</strong></td><td><code>-48a4-44d0-b9de-fd42db81f54d\RS_SyncSystemTime.ps1</code></td></tr>
+</table>
+<blockquote>Total graph edges: 40</blockquote>
+<h2 id="phases">7. Kill Chain Phases — Detailed</h2>
+<h3>Phase 1: Execution</h3>
+<table>
+<tr><th>TTP</th><th>Technique</th><th>Confidence</th><th>Tier</th><th>Severity</th><th>Rules</th><th>Indicators</th></tr>
+<tr><td><strong>T1059.001</strong></td><td>PowerShell</td><td>0.057</td><td>⚪ weak</td><td>🟠 high</td><td><code>tree:powershell_execution</code></td><td><code>c:\users\admini~1\appdata\local\temp\documento_digital--pdf.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe, c:\users\admini~1\appdata\local\temp\documento.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe, c:\users\admini~1\appdata\local\temp\documento_digital-pdf.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe, c:\windows\syswow64\windowspowershell\v1.0\powershell.exe, c:\users\administrator\appdata\local\temp\rem\rems.exe->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code></td></tr>
+</table>
+<blockquote><strong>→ Transition:</strong> Kill-chain progression: Execution stage (phase 4) enabled Persistence (phase 5). Techniques T1059.001 created conditions for T1574.002, T1547.001.</blockquote>
+<h3>Phase 2: Persistence</h3>
+<table>
+<tr><th>TTP</th><th>Technique</th><th>Confidence</th><th>Tier</th><th>Severity</th><th>Rules</th><th>Indicators</th></tr>
+<tr><td><strong>T1574.002</strong></td><td>DLL Side-Loading</td><td>0.273</td><td>⚪ weak</td><td>🟡 medium</td><td><code>CAR-2020-11-003</code></td><td><code>LdrLoadDll</code></td></tr>
+<tr><td><strong>T1547.001</strong></td><td>Registry Run Keys / Startup Folder</td><td>0.255</td><td>⚪ weak</td><td>🟡 medium</td><td><code>sigma:registry_run_key</code></td><td><code>PersistenceRegistry</code></td></tr>
+</table>
+<blockquote><strong>→ Transition:</strong> Kill-chain progression: Persistence stage (phase 5) enabled Defense Evasion (phase 7). Techniques T1574.002, T1547.001 created conditions for T1112, T1564.004, T1127.</blockquote>
+<h3>Phase 3: Defense Evasion</h3>
+<table>
+<tr><th>TTP</th><th>Technique</th><th>Confidence</th><th>Tier</th><th>Severity</th><th>Rules</th><th>Indicators</th></tr>
+<tr><td><strong>T1112</strong></td><td>Modify Registry</td><td>0.333</td><td>⚪ weak</td><td>🟡 medium</td><td><code>CAR-2019-03-003</code></td><td><code>PersistenceRegistry, RegSetValueEx</code></td></tr>
+<tr><td><strong>T1564.004</strong></td><td>NTFS File Attributes</td><td>0.305</td><td>⚪ weak</td><td>🟠 high</td><td><code>CAR-2020-08-001</code></td><td><code>NtCreateFile</code></td></tr>
+<tr><td><strong>T1127</strong></td><td>Trusted Developer Utilities Proxy Execution</td><td>0.048</td><td>⚪ weak</td><td>🟠 high</td><td><code>tree:msbuild_proxy_execution</code></td><td><code>c:\users\admini~1\appdata\local\temp\documento_digital-pdf.scr->c:\windows\microsoft.net\framework\v4.0.30319\msbuild.exe, c:\windows\microsoft.net\framework\v4.0.30319\msbuild.exe</code></td></tr>
+</table>
+<blockquote><strong>→ Transition:</strong> Kill-chain progression: Defense Evasion stage (phase 7) enabled Command and Control (phase 12). Techniques T1112, T1564.004, T1127 created conditions for T1071.004.</blockquote>
+<h3>Phase 4: Command and Control</h3>
+<table>
+<tr><th>TTP</th><th>Technique</th><th>Confidence</th><th>Tier</th><th>Severity</th><th>Rules</th><th>Indicators</th></tr>
+<tr><td><strong>T1071.004</strong></td><td>DNS</td><td>0.305</td><td>⚪ weak</td><td>🟠 high</td><td><code>CAR-2019-11-001</code></td><td><code>DnsQuery</code></td></tr>
+</table>
+<h2 id="correlation">8. Evidence Correlation & Confidence Explanation</h2>
+<h3>T1112 — Modify Registry (Defense Evasion)</h3>
+<p><strong>Confidence:</strong> <code>0.333</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>PersistenceRegistry</code>, <code>RegSetValueEx</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.85): +0.15</li>
+<li>Indicator Quality (solid evidence): +0.10</li>
+<li>Domain Evidence (host-centric): +0.08</li>
+<li>Sequence Context (prereqs confirmed: ['Execution']): +0.06</li>
+<h3>T1071.004 — DNS (Command and Control)</h3>
+<p><strong>Confidence:</strong> <code>0.305</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>DnsQuery</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.85): +0.15</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Domain Evidence (network-centric): +0.08</li>
+<li>Severity Multiplier (high × 1.15): +0.03</li>
+<li>Sequence Context (prereqs confirmed: ['Execution']): +0.06</li>
+<h3>T1564.004 — NTFS File Attributes (Defense Evasion)</h3>
+<p><strong>Confidence:</strong> <code>0.305</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>NtCreateFile</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.85): +0.15</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Domain Evidence (host-centric): +0.08</li>
+<li>Severity Multiplier (high × 1.15): +0.03</li>
+<li>Sequence Context (prereqs confirmed: ['Execution']): +0.06</li>
+<h3>T1574.002 — DLL Side-Loading (Persistence)</h3>
+<p><strong>Confidence:</strong> <code>0.273</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>LdrLoadDll</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.85): +0.15</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Domain Evidence (host-centric): +0.08</li>
+<li>Sequence Context (prereqs confirmed: ['Execution']): +0.06</li>
+<h3>T1547.001 — Registry Run Keys / Startup Folder (Persistence)</h3>
+<p><strong>Confidence:</strong> <code>0.255</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>PersistenceRegistry</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.75): +0.14</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Domain Evidence (host-centric): +0.08</li>
+<li>Sequence Context (prereqs confirmed: ['Execution']): +0.06</li>
+<h3>T1059.001 — PowerShell (Execution)</h3>
+<p><strong>Confidence:</strong> <code>0.057</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>c:\users\admini~1\appdata\local\temp\documento_digital--pdf.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code>, <code>c:\users\admini~1\appdata\local\temp\documento.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code>, <code>c:\users\admini~1\appdata\local\temp\documento_digital-pdf.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code>, <code>c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code>, <code>c:\users\administrator\appdata\local\temp\rem\rems.exe->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.50): +0.09</li>
+<li>Indicator Quality (solid evidence): +0.10</li>
+<li>Penalty — indicators unclassified (no host or network tag): -0.08</li>
+<li>Severity Multiplier (high × 1.15): +0.01</li>
+<h3>T1127 — Trusted Developer Utilities Proxy Execution (Defense Evasion)</h3>
+<p><strong>Confidence:</strong> <code>0.048</code> | <strong>Tier:</strong> ⚪ weak</p>
+<p><strong>Evidence Fusion:</strong> <code>c:\users\admini~1\appdata\local\temp\documento_digital-pdf.scr->c:\windows\microsoft.net\framework\v4.0.30319\msbuild.exe</code>, <code>c:\windows\microsoft.net\framework\v4.0.30319\msbuild.exe</code></p>
+<p><strong>Confidence Breakdown:</strong></p>
+<li>Rule Count (1 rule): +0.04</li>
+<li>Penalty — single uncorroborated rule: -0.10</li>
+<li>Analytic Quality (avg engine trust 0.50): +0.09</li>
+<li>Indicator Quality (low significance evidence): +0.04</li>
+<li>Penalty — indicators unclassified (no host or network tag): -0.08</li>
+<li>Severity Multiplier (high × 1.15): -0.00</li>
+<li>Sequence Context (prereqs confirmed: ['Execution']): +0.06</li>
+<h2 id="rules">9. Rule Trace</h2>
+<table>
+<tr><th>Engine</th><th>Rule ID</th><th>Technique</th></tr>
+<tr><td><code>PROCESS_TREE</code></td><td><code>tree:powershell_execution</code></td><td>PowerShell</td></tr>
+<tr><td><code>PROCESS_TREE</code></td><td><code>tree:msbuild_proxy_execution</code></td><td>Trusted Developer Utilities Proxy Execution</td></tr>
+<tr><td><code>CAR</code></td><td><code>CAR-2019-11-001</code></td><td>DNS</td></tr>
+<tr><td><code>CAR</code></td><td><code>CAR-2020-08-001</code></td><td>NTFS File Attributes</td></tr>
+<tr><td><code>CAR</code></td><td><code>CAR-2019-03-003</code></td><td>Modify Registry</td></tr>
+<tr><td><code>SIGMA</code></td><td><code>sigma:registry_run_key</code></td><td>Registry Run Keys / Startup Folder</td></tr>
+<tr><td><code>CAR</code></td><td><code>CAR-2020-11-003</code></td><td>DLL Side-Loading</td></tr>
+</table>
+<h2 id="tactics">10. ATT&CK Tactics Summary</h2>
+<table>
+<tr><th>#</th><th>Tactic</th><th>Kill-Chain Phase</th></tr>
+<tr><td>4</td><td><strong>Execution</strong></td><td>Phase 4</td></tr>
+<tr><td>5</td><td><strong>Persistence</strong></td><td>Phase 5</td></tr>
+<tr><td>7</td><td><strong>Defense Evasion</strong></td><td>Phase 7</td></tr>
+<tr><td>12</td><td><strong>Command and Control</strong></td><td>Phase 12</td></tr>
+</table>
+<h2 id="iocs">11. Indicators of Compromise (IOC Table)</h2>
+<table>
+<tr><th>Type</th><th>Value</th></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>c:\users\admini~1\appdata\local\temp\documento_digital--pdf.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>c:\users\admini~1\appdata\local\temp\documento.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>c:\users\admini~1\appdata\local\temp\documento_digital-pdf.scr->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>c:\users\administrator\appdata\local\temp\rem\rems.exe->c:\windows\syswow64\windowspowershell\v1.0\powershell.exe</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>c:\users\admini~1\appdata\local\temp\documento_digital-pdf.scr->c:\windows\microsoft.net\framework\v4.0.30319\msbuild.exe</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>c:\windows\microsoft.net\framework\v4.0.30319\msbuild.exe</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>DnsQuery</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>NtCreateFile</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>PersistenceRegistry</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>RegSetValueEx</code></td></tr>
+<tr><td><strong>Behavior Indicator</strong></td><td><code>LdrLoadDll</code></td></tr>
+</table>
+<hr>
+<h2>Appendix</h2>
+<li><strong>Sample:</strong> <code>cobalt strike</code></li>
+<li><strong>Threat Score:</strong> 60.2 / 100</li>
+<li><strong>Verdict:</strong> 🟠 Likely Malware / RAT</li>
+</div>
+</body>
+</html>

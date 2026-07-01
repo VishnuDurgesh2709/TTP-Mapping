@@ -1,0 +1,48 @@
+[
+  {
+    "source": "MagicRatLogs.csv",
+    "output": "/Users/apple/AISH_PROJECT/output/normalised/MagicRatLogs.jsonl",
+    "total_rows": 1522,
+    "mapped_rows": 1109,
+    "skipped_rows": 413,
+    "eventid_counts": {
+      "3": 5,
+      "7": 119,
+      "8": 1,
+      "11": 394,
+      "12": 461,
+      "13": 40,
+      "17": 12,
+      "22": 77
+    }
+  },
+  {
+    "source": "cobalt strike.csv",
+    "output": "/Users/apple/AISH_PROJECT/output/normalised/cobalt strike.jsonl",
+    "total_rows": 968,
+    "mapped_rows": 948,
+    "skipped_rows": 20,
+    "eventid_counts": {
+      "3": 456,
+      "7": 61,
+      "11": 400,
+      "12": 2,
+      "13": 18,
+      "22": 11
+    }
+  },
+  {
+    "source": "grunt8.csv",
+    "output": "/Users/apple/AISH_PROJECT/output/normalised/grunt8.jsonl",
+    "total_rows": 290,
+    "mapped_rows": 286,
+    "skipped_rows": 4,
+    "eventid_counts": {
+      "3": 145,
+      "7": 79,
+      "11": 40,
+      "13": 11,
+      "22": 11
+    }
+  }
+]

@@ -1,0 +1,118 @@
+{
+    "sample_name": "grunt8",
+    "total_techniques": 5,
+    "total_tactics": 3,
+    "tactics_observed": [
+        "Persistence",
+        "Defense Evasion",
+        "Command and Control"
+    ],
+    "tactic_coverage": {
+        "Command and Control": {
+            "techniques": [
+                "T1071.004"
+            ],
+            "technique_count": 1,
+            "max_confidence": 0.75
+        },
+        "Defense Evasion": {
+            "techniques": [
+                "T1564.004",
+                "T1112"
+            ],
+            "technique_count": 2,
+            "max_confidence": 0.75
+        },
+        "Persistence": {
+            "techniques": [
+                "T1547.001",
+                "T1574.002"
+            ],
+            "technique_count": 2,
+            "max_confidence": 0.5
+        }
+    },
+    "techniques": [
+        {
+            "technique_id": "T1071.004",
+            "technique_name": "DNS",
+            "tactic": "Command and Control",
+            "confidence": 0.75,
+            "max_severity": "high",
+            "source_engines": [
+                "car"
+            ],
+            "rule_ids": [
+                "CAR-2019-11-001"
+            ],
+            "matched_indicators": [
+                "DnsQuery"
+            ]
+        },
+        {
+            "technique_id": "T1564.004",
+            "technique_name": "NTFS File Attributes",
+            "tactic": "Defense Evasion",
+            "confidence": 0.75,
+            "max_severity": "high",
+            "source_engines": [
+                "car"
+            ],
+            "rule_ids": [
+                "CAR-2020-08-001"
+            ],
+            "matched_indicators": [
+                "NtCreateFile"
+            ]
+        },
+        {
+            "technique_id": "T1112",
+            "technique_name": "Modify Registry",
+            "tactic": "Defense Evasion",
+            "confidence": 0.5,
+            "max_severity": "medium",
+            "source_engines": [
+                "car"
+            ],
+            "rule_ids": [
+                "CAR-2019-03-003"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry",
+                "RegSetValueEx"
+            ]
+        },
+        {
+            "technique_id": "T1547.001",
+            "technique_name": "Registry Run Keys / Startup Folder",
+            "tactic": "Persistence",
+            "confidence": 0.5,
+            "max_severity": "medium",
+            "source_engines": [
+                "sigma"
+            ],
+            "rule_ids": [
+                "sigma:registry_run_key"
+            ],
+            "matched_indicators": [
+                "PersistenceRegistry"
+            ]
+        },
+        {
+            "technique_id": "T1574.002",
+            "technique_name": "DLL Side-Loading",
+            "tactic": "Persistence",
+            "confidence": 0.5,
+            "max_severity": "medium",
+            "source_engines": [
+                "car"
+            ],
+            "rule_ids": [
+                "CAR-2020-11-003"
+            ],
+            "matched_indicators": [
+                "LdrLoadDll"
+            ]
+        }
+    ]
+}
